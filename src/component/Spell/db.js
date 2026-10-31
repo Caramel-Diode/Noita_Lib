@@ -579,6 +579,8 @@ class SpellData {
 
         /** @type {SpellSet} 可激活太阳种子的法术 */
         activateSunStone: new Set(),
+        /** @type {SpellSet} 提供分解实体效果 */
+        disintegrated: new Set(),
         /** @type {SpellSet} 只能固定生成的法术 */
         spawnFixed: new Set()
     };
@@ -944,6 +946,15 @@ class SpellData {
                 storage.speedMultiplierMod.add(data);
                 if (data.modifierAction.speedMultiplier.type === "=") storage.speedMultiplierReset.add(data);
                 if (data.modifierAction.speedMultiplier.type === "*") storage.speedMultiplierMul.add(data);
+            }
+
+            if ("gameEffectEntities" in data.modifierAction) {
+                for (const e of data.modifierAction.gameEffectEntities.value) {
+                    if (e.path === "misc/effect_disintegrated") {
+                        storage.disintegrated.add(data);
+                        break;
+                    }
+                }
             }
 
             for (const type of DamageData.types) {
