@@ -105,6 +105,7 @@ class Spell {
             this.nameKey = data.name;
             this.name = data.name;
         }
+        this.name = this.name.replaceAll(" ", "");
         if (data.desc.startsWith("$")) {
             this.descKey = data.desc.slice(1);
             this.desc = zh_cn(this.descKey) ?? this.descKey;
