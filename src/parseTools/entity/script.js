@@ -862,10 +862,7 @@ const NoitaEntity = (() => {
         }
 
         get hasAttackRanged() {
-            if (this.xmlObject.AIAttackComponent?.length) {
-                console.warn("存在 AIAttackComponent 忽略远攻");
-                return false;
-            }
+            if (this.xmlObject.AIAttackComponent?.length) return false;
             return !!+this.data("attr").attack_ranged_enabled;
             const file = this.data("attr").attack_ranged_entity_file;
             if (!file) return false;
@@ -1700,7 +1697,6 @@ const NoitaEntity = (() => {
                         try {
                             component.projectile = new ProjectileComponent(values[0], path);
                         } catch (error) {
-                            console.warn("!!!");
                             console.dir(rawRoot.xmlObject);
                         }
                         break;
@@ -1723,11 +1719,7 @@ const NoitaEntity = (() => {
                         break;
                     case "AnimalAIComponent":
                         component.animalAI = new AnimalAIComponent(values[0], path, xmlObject);
-                        if (component.animalAI.hasAttackRanged) {
-                            console.warn(this, xmlObject);
-
-                            component.aIAttack.push(component.animalAI);
-                        }
+                        if (component.animalAI.hasAttackRanged) component.aIAttack.push(component.animalAI);
                         break;
 
                     case "LifetimeComponent":
