@@ -105,7 +105,7 @@ class Spell {
             this.nameKey = data.name;
             this.name = data.name;
         }
-        this.name = this.name.replaceAll(" ", "");
+        
         if (data.desc.startsWith("$")) {
             this.descKey = data.desc.slice(1);
             this.desc = zh_cn(this.descKey) ?? this.descKey;
@@ -115,6 +115,7 @@ class Spell {
         }
         abbrList.add(this.desc);
         this.alias = Spell._aliasCSV.get(this.name, 1) ?? "";
+        this.name = this.name.replaceAll(" ", "");
         if (data.spawnRequiresFlag) {
             const unlockDesc = Spell._unlockDescCSV.get(data.id, 2);
             if (unlockDesc) {
