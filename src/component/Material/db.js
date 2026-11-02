@@ -509,51 +509,8 @@ class MaterialData {
         this.tags = [];
         new Bits(parseBigint(data[1], 36)).toArray(MaterialData.#tagMap.length).forEach((v, i) => !v || this.tags.push(MaterialData.#tagMap[i]));
         /** @type {Array<string>} */
-        this.type = MaterialData.#typeList[data[6]];
+        this.type = MaterialData.#typeList[data[5]];
     }
-    // constructor(data, index) {
-    //     this.#iconIndex = index;
-    //     // [this.id, this.name] = data[0].split(" ");
-    //     [
-    //         this.inheritReactions, //=========[0] 继承反应
-    //         this.burnable, //=================[1] 可燃性
-    //         this.electricalConductivity, //===[2] 导电性
-    //         this.generatesSmoke, //===========[3] 生成烟雾
-    //         this.liquidSand, //===============[4] 流沙
-    //         this.onFire, //===================[5] 始终燃烧
-    //         this.requiresOxygen, //===========[6] 燃烧需氧
-    //         this.platformType //==============[7] 平台类型
-    //     ] = new Bits(data[4]).toArray(8); //解析二进制位为Boolean值
-    //     //prettier-ignore
-    //     [
-    //         this.id, //=======================[0] id
-    //         this.name, //=====================[1] 材料名
-    //         , //==============================[2] 标签 BitsString
-    //         , //==============================[3] 父材料 (等待后续创建引用)
-    //         , //==============================[4] BitsNumber
-    //         this.density = 1, //==============[5] 密度
-    //         , //==============================[6] 类型
-    //         this.durability = 1, //===========[7] 硬度
-    //         this.hp = 100, //=================[8] 血量
-    //         this.fireHp = 0, //===============[9] 燃烧血量
-    //         this.liquidGravity, //============[10] 液体重力
-    //         this.solidFriction, //============[11] 固体摩擦力
-    //         this.temperatureOfFire, //========[12] 火焰温度
-    //         this.autoignitionTemperature, //==[13] 自燃温度
-    //         this.color, //====================[14] 容器中的颜色
-    //         this.statusEffects_ingestion, //==[15] 摄入效果
-    //         this.statusEffects_stains, //=====[16] 沾染效果
-    //         , //==============================[17] 冻结转化 (等待后续创建引用)
-    //         , //==============================[18] 加热转化 (等待后续创建引用)
-    //         , //==============================[19] 碎裂转化 (等待后续创建引用)
-    //         this.lifetime = 0, //=============[20] 存在时间
-    //         // this.nameKey //===================[21] 名称翻译键
-    //     ] = data;
-    //     this.tags = [];
-    //     new Bits(parseBigint(data[2], 36)).toArray(MaterialData.#tagMap.length).forEach((v, i) => !v || this.tags.push(MaterialData.#tagMap[i]));
-    //     /** @type {Array<string>} */
-    //     this.type = MaterialData.#typeList[data[6]];
-    // }
 
     get nameKey() {
         return "mat_" + this.id;
