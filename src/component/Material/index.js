@@ -60,8 +60,7 @@ const Material = (() => {
             if (!length) return;
             const titles = [];
             const lis = [];
-            for (let i = 0; i < length; i++) {
-                const data = this.materialDatas[i];
+            for (const data of this.materialDatas) {
                 const typeInfo = typeInfoMap[data.type];
                 lis.push(h.li(data.icon));
                 titles.push(`${typeInfo[1]}${data.name}\n${data.id}`);
