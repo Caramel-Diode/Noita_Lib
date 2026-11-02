@@ -174,8 +174,9 @@ class Material {
         this.autoignitionTemperature = Number(attr.get("autoignition_temperature") ?? parentData?.autoignitionTemperature ?? 0);
         this.onFire = Number(attr.get("on_fire") ?? parentData?.onFire ?? 0);
         this.requiresOxygen = Number(attr.get("requires_oxygen") ?? 1);
-        // const color_ARGB = element.childNodes.query("Graphics")[0]?.attr.get("color");
-        const color_ARGB = attr.get("wang_color") ?? "00000000";
+        const color_ARGB_Graphics = element.childNodes.query("Graphics")[0]?.attr.get("color");
+        // 优先使用<Graphics>的color wang_color仅作为回退
+        const color_ARGB = color_ARGB_Graphics ?? attr.get("wang_color") ?? "00000000";
         if (color_ARGB) this.color = color_ARGB[2] + color_ARGB[3] + color_ARGB[4] + color_ARGB[5] + color_ARGB[6] + color_ARGB[7] + color_ARGB[0] + color_ARGB[1];
         const statusEffectsElement = element.childNodes.query("StatusEffects")[0];
         if (statusEffectsElement) {
