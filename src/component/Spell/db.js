@@ -630,7 +630,7 @@ class SpellData {
             this.recursive, //=======[1] 递归类型
             this.aiNeverUses, //=====[2] ai不会使用
             manualUnlock //==========[3] 必须手动解锁
-        ] = new Bits(data[15] ?? 0).toArray(4);
+        ] = new Bits(data[13] ?? 0).toArray(4);
         this.unlimited = !neverUnlimited;
         this.spawn = freeze(new SpellData.SpawningData(data[7], data[8] ?? "", manualUnlock));
     }
