@@ -503,6 +503,7 @@ class MaterialData {
             , //==============================[16] 冻结转化 (等待后续创建引用)
             , //==============================[17] 加热转化 (等待后续创建引用)
             , //==============================[18] 碎裂转化 (等待后续创建引用)
+            , //==============================[19] 投射物命中转化 (等待后续创建引用)
             this.lifetime = 0, //=============[19] 存在时间
             // this.nameKey //===================[20] 名称翻译键
         ] = data;
@@ -561,9 +562,9 @@ class MaterialData {
     /** 初始化数据库 */
     static init() {
         const [rawDatas, tags] = [...embed(`#material.data.js`)];
-        const datas = [...rawDatas.values().chunks(20)];
+        const datas = [...rawDatas.values().chunks(21)];
         this.#tagMap = tags.split(" ").map(e => `[${e}]`);
-        this.$NULL = Object.freeze(new this(["_NULL 空白", , , 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "000000FF", "", "", , , , -1, "mat_air"], 0));
+        this.$NULL = Object.freeze(new this(["_NULL 空白", , , 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "000000FF", "", "", , , , , -1, "mat_air"], 0));
 
         this.data.all = datas.map((v, i) => {
             /** @type {MaterialData} */
@@ -593,6 +594,7 @@ class MaterialData {
             if (v[16]) target.coldFreezesToMaterial = this.queryById(v[16]); //冻结转化
             if (v[17]) target.warmthMeltsToMaterial = this.queryById(v[17]); //加热转化
             if (v[18]) target.solidBreakToType = this.queryById(v[18]); //碎裂转化
+            if (v[19]) target.solidOnCollisionMaterial = this.queryById(v[19]); //投射物命中转化
             Object.freeze(target);
         });
 
