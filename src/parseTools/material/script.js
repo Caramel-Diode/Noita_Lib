@@ -37,6 +37,7 @@ const zh_cn = langData.getZH_CN;
  * ```
  */
 class Material {
+    static abbrList = new AbbrList();
     /** @type {Map<string,ElementNode<"CellData"|"CellDataChild">>} */
     static map = new Map();
     static #typeMap = {
@@ -69,6 +70,7 @@ class Material {
     name = "";
     /** `tags` */
     tags = "";
+    tagsHEX = "";
     /** `_parent` */
     parent = "";
     /** `_inherit_reactions` */
@@ -114,9 +116,11 @@ class Material {
      */
     statusEffects_stains = "";
     /** `cold_freezes_to_material` 冻结转化为 */
-    coldFreezesToMaterial = "";
+    coldFreezesToMaterial;
     /** `warmth_melts_to_material` 融化转换为 */
-    warmthMeltsToMaterial = "";
+    warmthMeltsToMaterial;
+    /** `solid_on_collision_material` 投射物命中转换为 */
+    solidOnCollisionMaterial;
     /** `solid_break_to_type` */
     solidBreakToType = "";
     /** `lifetime` */
@@ -207,11 +211,17 @@ class Material {
                 else attr.get("status_effects") ?? "";
             }
         }
-        this.coldFreezesToMaterial = attr.get("cold_freezes_to_material") ?? parentData?.coldFreezesToMaterial ?? "";
-        this.warmthMeltsToMaterial = attr.get("warmth_melts_to_material") ?? parentData?.warmthMeltsToMaterial ?? "";
-        this.solidBreakToType = attr.get("solid_break_to_type") ?? parentData?.solidBreakToType ?? "";
+        this.coldFreezesToMaterial = attr.get("cold_freezes_to_material") ?? parentData?.coldFreezesToMaterial;
+        this.warmthMeltsToMaterial = attr.get("warmth_melts_to_material") ?? parentData?.warmthMeltsToMaterial;
+        this.solidOnCollisionMaterial = attr.get("solid_on_collision_material") ?? parentData?.solidOnCollisionMaterial;
+        this.solidBreakToType = attr.get("solid_break_to_type") ?? parentData?.solidBreakToType;
         this.lifetime = Number(attr.get("lifetime") ?? parentData?.lifetime ?? 0); // 默认存在时间为0 (永久) --by 山雏
         this.platformType = Number(attr.get("platform_type") ?? parentData?.platformType ?? 0);
+    }
+    // 等待所有材料构造完成后调用初始化标签数据缩写
+    registerTagsAbbr() {
+        this.tagsHEX = new Bits(Material.sortedTags.map(tag => this.tags.includes(tag))).toBigInt().toString(36);
+        Material.abbrList.add(this.tagsHEX);
     }
     /**
      *
@@ -225,8 +235,9 @@ class Material {
         if (this.name.length) name = zh_cn(this.name.slice(1)) ?? "";
         else name = this.id;
 
-        const coldFreezesToMaterial = this.coldFreezesToMaterial ? this.coldFreezesToMaterial : blank;
-        const warmthMeltsToMaterial = this.warmthMeltsToMaterial ? this.warmthMeltsToMaterial : blank;
+        const coldFreezesToMaterial = this.coldFreezesToMaterial ?? blank;
+        const warmthMeltsToMaterial = this.warmthMeltsToMaterial ?? blank;
+        const solidOnCollisionMaterial = this.solidOnCollisionMaterial ?? blank;
         const solidBreakToType = this.solidBreakToType ? this.solidBreakToType : blank;
         // const tags = this.tags.length ? this.tags : blank;
         const parent = this.parent ? id_index_map.get(this.parent) : blank;
@@ -242,13 +253,14 @@ class Material {
             this.platformType //============[7] 平台类型
         ]).toBigInt());
 
-        const tags = new Bits(Material.sortedTags.map(tag => this.tags.includes(tag))).toBigInt().toString(36);
-
+        // const tags = new Bits(Material.sortedTags.map(tag => this.tags.includes(tag))).toBigInt().toString(36);
+        // Material.abbrList.add(tags);
         const str = JSON5.stringify([
             // this.id,
             // name,
             `${this.id} ${name}`, //====================[0] id 材料名
-            tags, //===============================================[1] 标签(使用36进制字符串按位记录)
+            // this.tagsHEX, //===============================================[1] 标签(使用36进制字符串按位记录)
+            Material.abbrList.abbr(this.tagsHEX), //===============================================[1] 标签(使用36进制字符串按位记录)
             parent, //=============================================[2] 父材料
             bitsNumber, //=========================================[3] Bits Number
             $value(this.density, 1), //========[4] 密度
@@ -266,7 +278,8 @@ class Material {
             coldFreezesToMaterial, //==============================[16] 冻结转化
             warmthMeltsToMaterial, //==============================[17] 加热转化
             solidBreakToType, //===================================[18] 碎裂转化
-            this.lifetime //======================================[19] 存在时间
+            solidOnCollisionMaterial, //============================[19] 投射物命中转化
+            this.lifetime //======================================[20] 存在时间
             // this.name.slice(1) //===========================[20] 名称翻译键
         ]);
 
@@ -335,7 +348,8 @@ addEventListener("DOMContentLoaded", async () => {
     });
     /** @type {Map<String,Number>} */
     const id_index_map = new Map(materialDatas.map(({ id }, i) => [id, i]));
-    console.log(id_index_map);
+    for (const data of materialDatas) data.registerTagsAbbr(); // 注册标签数据缩写
+    // console.log(id_index_map);
     const canvas = await createSprite(await Promise.all(imgs_), { clip: { sx: 1, sy: 1 }, size: { width: 18, height: 18 } });
     document.querySelector("#canvas-viewport").append(canvas);
 
@@ -343,8 +357,9 @@ addEventListener("DOMContentLoaded", async () => {
         const params_str = [...Material.tagMap].map(([data, $var]) => `${$var.description}=${JSON.stringify(data)}`).join(",\n    ");
         const materials_str = materialDatas.map(e => e.toString(true, id_index_map)).join(",\n    ");
         const comment = getCommentText(`共${materialDatas.length}条材料数据`);
-        // const fileContent = `${comment}\n((\n    ${params_str}\n)=>[\n    ${materials_str}\n])()`;
-        const fileContent = `${comment}\n[\n[\n    ${materials_str}\n],\n\n"${Material.sortedTags.map(e => e.slice(1, -1)).join(" ")}"\n]`;
+        const fileContent = `${comment}\n((\n    ${Material.abbrList.toString()}\n)=>[\n[\n    ${materials_str}\n],\n\n"${Material.sortedTags.map(e => e.slice(1, -1)).join(" ")}"\n])()`;
+        
+        // const fileContent = `${comment}\n[\n[\n    ${materials_str}\n],\n\n"${Material.sortedTags.map(e => e.slice(1, -1)).join(" ")}"\n]`;
         // download(fileContent, "material.data.js");
         fetch("?save-file=" + "Material/material.data.js", {
             method: "POST",
