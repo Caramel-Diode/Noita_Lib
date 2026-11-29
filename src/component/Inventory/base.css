@@ -29,7 +29,7 @@ li {
     --v: top/6% 100% no-repeat;
     /* 左/右 边框线渐变参数 */
     --S: linear-gradient(180deg, var(--0) 6%, var(--2) 12%, var(--4) 22%, var(--1) 28%, var(--2) 34%, var(--4) 38%, var(--1) 44%, var(--2) 50%, var(--4) 56%, var(--1) 62%, var(--2) 66%, var(--4) 72%, var(--1) 78%, var(--2) 84%, var(--3) 94%, var(--0) 100%);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background: /* 物品槽背景 */
         var(--hover-bg, linear-gradient(#0000 0 0)),
         /* 上侧边框线 */
@@ -59,7 +59,7 @@ li:hover {
     --public-lg-param2: var(--0) 6%, var(--5) 12%, #543a32c2 0 24%, #794738c4 0 76%, #543a32c2 0 88%, var(--5) 94%, var(--0) 100%;
     --h-lg2: linear-gradient(90deg, var(--public-lg-param2));
     --v-lg2: linear-gradient(180deg, var(--public-lg-param2));
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     --hover-bg:
         var(--h-lg1) top center/100% 6% no-repeat,
         var(--h-lg1) bottom center/100% 6% no-repeat,

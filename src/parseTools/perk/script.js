@@ -7,7 +7,7 @@ const getCommentText = data => `/*
  * form "data/scripts/perks/perk_list.lua"
  * ${data}
  */
-//prettier-ignore`;
+// oxfmt-ignore`;
 
 const zh_cn = langData.getZH_CN;
 

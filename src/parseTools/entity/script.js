@@ -740,7 +740,7 @@ const NoitaEntity = (() => {
                 // console.log(+attr.ground_penetration_coeff);
             }
 
-            /* prettier-ignore */
+            // oxfmt-ignore
             return trim([
                 new Bits([
                     +attr.friendly_fire, //================== [0] 友方伤害
@@ -804,14 +804,13 @@ const NoitaEntity = (() => {
             const attr = this.data("attr");
             const min = +attr["count.min"];
             const max = +attr["count.max"];
-            if (min === max)
-                return max; // 数量固定时仅返回单个数值而不是数组
+            if (min === max) return max; // 数量固定时仅返回单个数值而不是数组
             else
-                /* prettier-ignore */
+                // oxfmt-ignore
                 return [
                 min, //=== [1] 最小数量
                 max //==== [2] 最大数量
-            ]
+            ];
         }
     }
 
@@ -873,7 +872,7 @@ const NoitaEntity = (() => {
 
         #compile_AnimalAIComponent() {
             const attr = this.data("attr");
-            /* prettier-ignore */
+            // oxfmt-ignore
             return [
                 (+attr.attack_dash_enabled) ? $25(attr.attack_dash_damage) : 0, //= [0] 冲撞-近战伤害
                 attr.attack_dash_distance, //=========== [1] 冲撞距离
@@ -893,13 +892,13 @@ const NoitaEntity = (() => {
                     +attr.sense_creatures_through_walls, //==== [6] 搜索敌人的视线不受地形阻碍
                     +attr.tries_to_ranged_attack_friends //==== [7] 使用远程攻击攻击友方 (辅助形怪物)
                 ]).toBigInt()
-            ]
+            ];
         }
 
         #compile_AIAttackComponent() {
             const attr = this.data("attr");
             if (!this.hasAttackRanged) return console.error(`不应该被转换为AIAttackComponent`);
-            /* prettier-ignore */
+            // oxfmt-ignore
             return [
                 minPath(attr.attack_ranged_entity_file), //============ [0] 投射物
                 +attr.attack_ranged_entity_count_max, //====== [1] 投射物最大数量
@@ -910,7 +909,7 @@ const NoitaEntity = (() => {
                 blank, //===================================== [6] 切换到其它攻击模式的冷却 (应该为0)
                 +attr.attack_ranged_state_duration_frames //== [7] 攻击状态持续时长
                 //============================================ [8] 攻击模式被使用概率(应该默认100 此处省略)
-            ]
+            ];
         }
 
         [compile](type = "AnimalAIComponent") {
@@ -932,7 +931,7 @@ const NoitaEntity = (() => {
 
         [compile]() {
             const attr = this.data("attr");
-            /* prettier-ignore */
+            // oxfmt-ignore
             const result = [
                 minPath(attr.attack_ranged_entity_file), //========= [0] 投射物
                 +attr.attack_ranged_entity_count_max, //=== [1] 投射物最大数量
@@ -997,7 +996,7 @@ const NoitaEntity = (() => {
             if (materialMap.indexOf(attr.blood_spray_material) < 0) blood_spray_material = blank;
             if (materialMap.indexOf(attr.ragdoll_material) < 0) ragdoll_material = blank;
 
-            /* prettier-ignore */
+            // oxfmt-ignore
             return [
                 $25(attr.max_hp), //================================ [0] 生命值上限
                 blood_material, //====================================== [1] 血液材料
@@ -1025,7 +1024,7 @@ const NoitaEntity = (() => {
                     +attr.ui_report_damage, //========== [4] 扣血显示
                     +attr.physics_objects_damage //===== [5] 受冲击伤害
                 ]).toBigInt() //=========================================== [17] bits
-            ]
+            ];
         }
     }
 
@@ -1040,7 +1039,7 @@ const NoitaEntity = (() => {
 
         [compile]() {
             const attr = this.data("attr");
-            /* prettier-ignore */
+            // oxfmt-ignore
             return [
                 +attr.food_chain_rank, //================ [0] 食物链等级
                 attr.herd_id, //========================= [1] 阵营
@@ -1100,7 +1099,7 @@ const NoitaEntity = (() => {
             } else {
                 console.warn("非标准伤害类型", attr.damage_type);
             }
-            /* prettier-ignore */
+            // oxfmt-ignore
             return trim([
                 w,
                 h,
@@ -1137,7 +1136,7 @@ const NoitaEntity = (() => {
             // 爆炸挖掘能量等级为20000时应当省略
             const ray_energy = $value(configExplosion.ray_energy, 20000);
 
-            /* prettier-ignore */
+            // oxfmt-ignore
             return trim([
                 configExplosion.damage, //====================== [0] 爆炸伤害
                 configExplosion.explosion_radius, //============ [1] 爆炸半径
@@ -1191,7 +1190,7 @@ const NoitaEntity = (() => {
             switch (trigger) {
                 case triggerType.ON_HIT:
                 case triggerType.ON_DEATH:
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     return trim([
                         trigger,
                         configExplosion.damage,
@@ -1205,7 +1204,7 @@ const NoitaEntity = (() => {
                         configExplosion.create_material
                     ]);
                 case triggerType.ON_TIMER:
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     return trim([
                         trigger, //=========================== [0] 触发条件
                         configExplosion.damage, //============ [1] 爆炸伤害
@@ -1248,7 +1247,7 @@ const NoitaEntity = (() => {
             // 爆炸挖掘能量等级为20000时应当省略
             const ray_energy = $value(configExplosion.ray_energy, 20000);
 
-            /* prettier-ignore */
+            // oxfmt-ignore
             return trim([
                 new Bits([
                     configExplosion.damage_mortals, //===== [0] 爆炸具备伤害
@@ -1281,7 +1280,7 @@ const NoitaEntity = (() => {
             let w = +attr.aabb_max_x - +attr.aabb_min_x;
             let h = +attr.aabb_max_y - +attr.aabb_min_y;
             const damage_multiplier = $value(attr.damage_multiplier, 1);
-            /* prettier-ignore */
+            // oxfmt-ignore
             return trim([
                 w,
                 h,
@@ -1413,7 +1412,7 @@ const NoitaEntity = (() => {
             // 灭火
             const extinguish_fire = $value(+attr.extinguish_fire, 0);
 
-            /* prettier-ignore */
+            // oxfmt-ignore
             return trim([
                 new Bits([
                     convert_entities, //=== [0] 转化实体
@@ -1456,7 +1455,7 @@ const NoitaEntity = (() => {
             const only_stain = +attr.only_stain;
             // 吞噬半径
             const radius = +attr.radius;
-            /* prettier-ignore */
+            // oxfmt-ignore
             return trim([
                 new Bits([
                     eat_dynamic_physics_bodies, //=== [0] 能破坏物理刚体
@@ -1487,7 +1486,7 @@ const NoitaEntity = (() => {
             const apply_terminal_velocity = +attr.apply_terminal_velocity;
             const terminal_velocity = apply_terminal_velocity ? $value(+attr.terminal_velocity, 1000) : Infinity;
 
-            /* prettier-ignore */
+            // oxfmt-ignore
             return trim([
                 air_friction,
                 gravity,
@@ -1906,7 +1905,7 @@ const NoitaEntity = (() => {
     NoitaEntity.lifetimeList = await parseCSVFromUrl("lifetimeList.csv");
     const { list } = await import("./entityList.js");
     //可读性极好的代码
-    /* prettier-ignore */
+    // oxfmt-ignore
     const r = (await Promise.all(list.map(async url => {
         const xmlText = await (await fetch(url)).text()
         const doc = XML.parse(xmlText, { ignore: ["#text", "#comment"] });

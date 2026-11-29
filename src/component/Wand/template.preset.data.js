@@ -4,7 +4,7 @@
  * form "data/scripts/gun/procedural/wands.lua"
  * 共1001条魔杖模板数据
  */
-//prettier-ignore
+// oxfmt-ignore
 [
     ["初始攻击杖 handgun",13,],
     ["初始炸弹杖 bomb_wand",13,],
@@ -26,4 +26,4 @@
     ["许愿骨 skull_01",22,],
     ["魔法扫帚 plant_02",23,],
     ["电锯 chainsaw",26,2]
-]
+];

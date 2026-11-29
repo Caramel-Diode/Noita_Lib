@@ -16,7 +16,7 @@
         "url": "https://github.com/Caramel-Diode",
         "email": "2746671038@qq.com"
     },
-    "contributors": [ ],
+    "contributors": [],
     "main": "dist/noitaLib.mjs",
     "types": "@type/index.d.ts",
     "files": [
@@ -34,7 +34,10 @@
             "worker": true
         },
         "rules": {
-            "new-parens": [ "error", "never" ],
+            "new-parens": [
+                "error",
+                "never"
+            ],
             "brace-style": [
                 "error",
                 "1tbs",
@@ -82,7 +85,7 @@
         ]
     },
     "stylelint": {
-        "overrides": [ ],
+        "overrides": [],
         "rules": {
             "declaration-block-no-duplicate-properties": true,
             "no-duplicate-selectors": true,
@@ -99,5 +102,8 @@
             "font-family-name-quotes": "always-where-recommended",
             "function-url-quotes": "always"
         }
+    },
+    "devDependencies": {
+        "oxfmt": "^0.80.0"
     }
 }

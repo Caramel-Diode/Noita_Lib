@@ -72,7 +72,7 @@ class HTMLNoitaInventoryElement extends $extends(HTMLElement, {
     }
     async contentUpdate() {
         this.#rendered = true;
-        /* prettier-ignore */
+        // oxfmt-ignore
         /** @type {HTMLUListElement|HTMLOListElement} */
         const list = this.#list ??= h[this.type]();
         this.#shadowRoot.append(list);
@@ -97,7 +97,7 @@ class HTMLNoitaInventoryElement extends $extends(HTMLElement, {
         this.contentUpdate();
     }
 
-    //prettier-ignore
+    // oxfmt-ignore
     get [Symbol.toStringTag]() { return "HTMLNoitaInventoryElement" }
 }
 h["noita-inventory"] = freeze(HTMLNoitaInventoryElement);

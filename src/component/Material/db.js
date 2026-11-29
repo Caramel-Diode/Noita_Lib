@@ -32,13 +32,13 @@ class MaterialData {
     static get tags() {
         return [...this.#tagMap];
     }
-    //prettier-ignore
+    // oxfmt-ignore
     static { delete this.prototype.constructor; } // 禁止从实例访问构造器
 
     static ReactionData = class ReactionData {
         /** @type {[void,"asInput","asOutput","asCatalyzer"]} */
         static #relationshipType = [, "asInput", "asOutput", "asCatalyzer"];
-        //prettier-ignore
+        // oxfmt-ignore
         static { delete this.prototype.constructor; } // 禁止从实例访问构造器
         /** @type {Array<MaterialData.ReactionData>} */ static data = [];
 
@@ -56,7 +56,7 @@ class MaterialData {
                     // 针对形如`[标签]_abc`组合表示格式做特殊处理
                     else {
                         const p = keyword.lastIndexOf("]") + 1;
-                        //prettier-ignore
+                        // oxfmt-ignore
                         const data = items[i] = freeze({
                             tag: MaterialData.tags[parseInt(keyword.slice(1, p-1),36)],
                             idPart: keyword.slice(p),
@@ -68,9 +68,9 @@ class MaterialData {
                     }
                 } else {
                     // 此时keyword表示材料自增索引
-                    //prettier-ignore
+                    // oxfmt-ignore
                     const { parent, list: [self, ...children] } = MaterialData.queryByInherit(MaterialData.data.all[parseInt(keyword,36)].id);
-                    //prettier-ignore
+                    // oxfmt-ignore
                     const valid = items[i] = freeze({ parent, list: [self] });
                     // 仅使用继承反应的子材料
                     for (let j = i; j < children.length; j++) {
@@ -482,7 +482,7 @@ class MaterialData {
             this.requiresOxygen, //===========[6] 燃烧需氧
             this.platformType //==============[7] 平台类型
         ] = new Bits(data[3]).toArray(8); //解析二进制位为Boolean值
-        //prettier-ignore
+        // oxfmt-ignore
         [
             , //==============================[0] id name
             , //==============================[1] 标签 BitsString
@@ -585,7 +585,7 @@ class MaterialData {
             const target = this.data.all[i];
             // 父材料 值为索引
             if (v[2] !== void 0) {
-                //prettier-ignore
+                // oxfmt-ignore
                 const { id } = target.parent = this.data.all[v[2]];
                 const materialGroup = this.data.inheritMap.get(id);
                 if (materialGroup) materialGroup.list.push(target);

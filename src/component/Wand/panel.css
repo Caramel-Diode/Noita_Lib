@@ -1,5 +1,5 @@
 :host > section {
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     grid-template:
         "name icon" 30px
         ". icon" 10px
@@ -13,7 +13,7 @@
 
 /* 简易面板布局 */
 :host > .simple {
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     grid-template:
         "icon attr" 90px
         "solts solts" auto

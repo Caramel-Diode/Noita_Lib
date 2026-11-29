@@ -9,10 +9,12 @@ const Message = (() => {
         // 默认使用 important 样式
         layer.insertRule(`:host{--url:url("${await MessageData.backgrounds.important}")}`);
 
-        for (const id in MessageData.backgrounds) // 根据背景ID设定9点图样式
+        for (const id in MessageData.backgrounds)
+            // 根据背景ID设定9点图样式
             layer.insertRule(String.raw`:host([message\.style="${id}"]){--url:url("${await MessageData.backgrounds[id]}")}`);
 
-        for (const [id, { background }] of MessageData.data) // 根据预设ID设定9点图样式
+        for (const [id, { background }] of MessageData.data)
+            // 根据预设ID设定9点图样式
             layer.insertRule(String.raw`:host([message\.preset="${id}"]){--url:url("${await background}")}`);
     })();
 
@@ -54,7 +56,7 @@ const Message = (() => {
             this.ariaLabel = "Noita 消息框";
         }
 
-        //prettier-ignore
+        // oxfmt-ignore
         get [Symbol.toStringTag]() { return `HTMLNoitaMessageElement #${this.background.id}` }
     };
 })();

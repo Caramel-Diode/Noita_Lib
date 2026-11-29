@@ -20,7 +20,7 @@ const noitaLib = mode => {
     for (const p of (mode ?? "").split(/\s+/)) env[p.toLowerCase()] = true;
     if (env.dev) console = window.console;
     offscreenCSS.disabled = !env.offscreen;
-    //prettier-ignore
+    //oxfmt-ignore
     console.log(
         `\n%cNoita%c Web 构建工具库\n%cver%c${ver}_bate%c\nmade by ${author}`,
          `color:#00000000;line-height:70px;font-size:40px;background-repeat:no-repeat;background-position:center;background-image:url('${logImgBase64}');`,

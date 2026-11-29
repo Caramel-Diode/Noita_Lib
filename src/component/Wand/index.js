@@ -41,7 +41,7 @@ const Wand = (() => {
     const createManaNotEnoughWarnIcon = ({ name, mana }, manaMax) =>
         hoverMsg.attachWithPanel(
             h.i({ class: "warn-icon", part: "warn-icon" }, "法力不足警告"),
-            /* prettier-ignore */
+            // oxfmt-ignore
             [h.pre(`警告 - 这支魔杖自身没有足够法力来施放 “${name}”\n魔杖的最大法力为${manaMax}，施放 “${name}” 需要${mana}法力`)],
             "white"
         );
@@ -138,7 +138,7 @@ const Wand = (() => {
             if (data instanceof WandData) this.wandData = data;
             else if (typeof data === "string") this.wandData = WandData.fromXML(data);
             else if (data)
-                /* prettier-ignore */
+                // oxfmt-ignore
                 this.wandData = new WandData([data.name ?? "魔杖", data.icon ?? "AUTO", data.capacity ?? 0, data.draw ?? 1, data.fireRateWait ?? 0, data.reloadTime ?? 0, data.shuffle ?? false, data.spreadDegrees ?? 0, data.speedMultiplier ?? 1, data.manaChargeSpeed ?? 0, data.manaMax ?? 1500, data.staticSpells ?? "", data.dynamicSpells ?? ""]);
         }
 
@@ -159,7 +159,7 @@ const Wand = (() => {
          * @returns {HTMLElement} `<noita-inventory>`
          */
         #spellList(recipeData, type) {
-            /* prettier-ignore */
+            // oxfmt-ignore
             if (recipeData[WandData.errorSymbol]) return h.div(
                 { class: type + "-spells solts" }, 
                 hoverMsg.attachWithPanel(
@@ -265,7 +265,7 @@ const Wand = (() => {
                 const promptsIcons = h.div({ class: "prompts" });
                 template.content.append(promptsIcons);
                 if (this.wandFrozen)
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     promptsIcons.append(hoverMsg.attachWithPanel(
                         h.i({ class: "info-icon" },"提示信息"),
                         [h.pre("这支模组被冻结了\n某种魔法阻止你对这支魔杖进行修改")],
@@ -273,7 +273,7 @@ const Wand = (() => {
                     ));
 
                 if (wd.dynamicSpells + wd.staticSpells === "" && this.displayBlankWarning)
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     promptsIcons.append(hoverMsg.attachWithPanel(
                         h.i({ class: "warn-icon" },"警告信息"),
                         ["警告 - 这支魔杖不含法术"],
@@ -289,7 +289,7 @@ const Wand = (() => {
 
             //#region 属性区
 
-            /* prettier-ignore */
+            // oxfmt-ignore
             loader.load({
                 shuffle: { value: wd.shuffle ? "是" : "否" },
                 draw: { value: wd.draw },
@@ -335,7 +335,7 @@ const Wand = (() => {
                         recipeData.push(item);
                     }
                     recipeData.push(...WandData.parseRecipe(dynamicPart));
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     ul.append(
                         h.li(
                             h.h2(Base.PanelAttrInfo.query("list").icon, slot),
@@ -409,7 +409,7 @@ const Wand = (() => {
                 this.wandData = WandData.getDataByTemplate(templateName, true, custom);
             } else
                 this.wandData = new WandData([
-                    //prettier-ignore
+                    // oxfmt-ignore
                     this.wandName,
                     this.wandIcon,
                     new RangeValue(this.wandCapacity),
@@ -429,7 +429,7 @@ const Wand = (() => {
         [$content]() {
             this.#initWandData();
 
-            //prettier-ignore
+            // oxfmt-ignore
             switch (this.displayMode) {
                 case "panel-simple": this.#loadPanelContent(true); break;
                 case "panel": this.#loadPanelContent(); break;
@@ -440,7 +440,7 @@ const Wand = (() => {
             this.ariaLabel = "Noita 魔杖";
         }
 
-        //prettier-ignore
+        // oxfmt-ignore
         get [Symbol.toStringTag]() { return `HTMLNoitaWandElement #${this.wandData.name}`; }
     };
 })();

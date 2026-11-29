@@ -57,8 +57,7 @@ const Container = (() => {
                         color_cache: ["#"]
                     });
                     state = 1;
-                } else if (char === ":")
-                    state = 3; // 指定数量
+                } else if (char === ":") state = 3; // 指定数量
                 else if (!/\s/.test(char)) {
                     if (state === 0) {
                         result.push({
@@ -137,7 +136,7 @@ const Container = (() => {
         [$content]() {
             this.#parseContentExpression();
             this.containerData = ContainerData.query(this.containerType);
-            //prettier-ignore
+            // oxfmt-ignore
             switch (this.displayMode) {
                 case "panel": this.#loadPanelContent(); break;
                 case "icon": this.#loadIconContent(); break;

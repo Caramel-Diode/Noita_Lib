@@ -20,7 +20,7 @@ Icon.define("-spell");
 class SpellData {
     static errorSymbol = Symbol("error");
 
-    //prettier-ignore
+    // oxfmt-ignore
     static { delete this.prototype.constructor; } // 禁止从实例访问构造器
 
     /** 法术等级 */
@@ -601,7 +601,7 @@ class SpellData {
         this.id = id;
         this.name = name;
         this.alias = freeze(alias);
-        //prettier-ignore
+        // oxfmt-ignore
         [
             ,//============================[0] ID 名称 别名
             this.desc, //==================[1] 描述
@@ -699,8 +699,8 @@ class SpellData {
     };
 
     static queryByExp = (() => {
-        //prettier-ignore
-        embed(`#expParser.js`)
+        // oxfmt-ignore
+        embed(`#expParser.js`);
         return parse;
     })();
 
@@ -959,7 +959,7 @@ class SpellData {
 
             for (const type of DamageData.types) {
                 if (`${type}Damage` in data.modifierAction)
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     switch (data.modifierAction[`${type}Damage`].type) {
                         case "+": storage[`damageAdd_${type}`].add(data); break;
                         case "-": storage[`damageSub_${type}`].add(data); break;

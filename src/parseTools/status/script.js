@@ -9,7 +9,7 @@ const getCommentText = data => `/*
  * form "data/scripts/status_effects/status_list.lua"
  * ${data}
  */
-//prettier-ignore`;
+// oxfmt-ignore`;
 
 class Status {
     /** @type {Array<String>} */
@@ -35,7 +35,7 @@ class Status {
         }
     }
     toString(spread = false) {
-        /* prettier-ignore */
+        // oxfmt-ignore
         const result = JSON5.stringify([
             this.id,
             this.name,

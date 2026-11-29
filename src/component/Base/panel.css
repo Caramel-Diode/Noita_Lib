@@ -18,19 +18,19 @@
         --foucs-l2: calc(var(--foucs-lw) + 1px) / var(--foucs-lw) calc(4px * var(--focus-scale)) no-repeat;
         /* 竖线 2px */
         --foucs-l3: calc(var(--foucs-lw) * 2 + 1px) / var(--foucs-lw) calc(2px * var(--focus-scale)) no-repeat;
-        /* prettier-ignore */
+        /* oxfmt-ignore */
         ---foucs-bg-left:
             /* ▷ */
             var(--foucs-base) left var(--foucs-l1),
             var(--foucs-base) left var(--foucs-l2),
             var(--foucs-base) left var(--foucs-l3);
-        /* prettier-ignore */
+        /* oxfmt-ignore */
         ---foucs-bg-right:
             /* ◁ */
             var(--foucs-base) right var(--foucs-l1),
             var(--foucs-base) right var(--foucs-l2),
             var(--foucs-base) right var(--foucs-l3);
-        /* prettier-ignore */
+        /* oxfmt-ignore */
         ---foucs-bg:
             /* ▷ 聚焦三角形背景 ◁ */
             var(---foucs-bg-left), var(---foucs-bg-right);
@@ -120,7 +120,7 @@
         --focus-color: #ffffb2;
     }
 }
-
+/* oxfmt-ignore */
 :host {
     grid-template:
         "tabs" min-content
@@ -188,7 +188,7 @@
     left: 0;
     --bg1: linear-gradient(var(--c1) 0 0);
     --bg2: linear-gradient(var(--c2) 0 0);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         var(--bg2) top 9px left 3px/3px 3px no-repeat,
         var(--bg2) top 9px right 3px/3px 3px no-repeat,
@@ -205,7 +205,7 @@
 
 :host > menu > li[aria-selected="true"]::before {
     --bg3: linear-gradient(var(--c3) 0 0);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         var(--bg3) top 6px left 3px/3px 3px no-repeat,
         var(--bg3) top 6px right 3px/3px 3px no-repeat,
@@ -264,7 +264,7 @@
     ---2: calc(100% - var(---2bw));
     /* 渐变色带 边框线 */
     ---: var(--c2), var(--c2) var(---1bw), var(--c1) var(---1bw), var(--c1) var(---2), var(--c2) var(---2), var(--c2) var(---1), #0000 var(---1);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         /* 上框线 */
         linear-gradient(90deg, var(---)) top / 100% var(---1bw) var(---nrbb),
@@ -280,7 +280,7 @@
 
 :host(noita-panel[border-style="white"]) > .background {
     --bg1: linear-gradient(#bbbbbbcf 0 0);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         /* 上框线 */
         var(--bg1) top/100% var(---1bw) var(---nrbb),
@@ -310,7 +310,7 @@
     width: 29px;
     --c4: #6c6c6b;
     --bg4: linear-gradient(var(--c4) 0 0);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         /* 边框 */
         /* 高亮点(右上) */
@@ -334,7 +334,7 @@
     --bg4: linear-gradient(var(--c4) 0 0);
     --bg5: linear-gradient(var(--c5) 0 0);
     --bg6: linear-gradient(var(--c6) 0 0);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         /* 中心图案 */
         /* 高亮点(右上) */
@@ -380,14 +380,14 @@ tr:hover {
 }
 
 th.before {
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         linear-gradient(#00f 0 0) right 11px center/ 4px 4px no-repeat,
         linear-gradient(#fff8 0 0) right 10px center/ 6px 6px no-repeat;
 }
 
 th.after {
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         linear-gradient(#ff0 0 0) right 11px center/ 4px 4px no-repeat,
         linear-gradient(#fff8 0 0) right 10px center/ 6px 6px no-repeat;
@@ -574,7 +574,7 @@ section.attrs {
     cursor: pointer;
     color: color-mix(in srgb, var(--mark-color, #fff), #0000);
     --font-size: 18px;
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         var(---foucs-bg-left),
         linear-gradient(var(--relation-color, #0000) 0 0) center right/4px 4px no-repeat;

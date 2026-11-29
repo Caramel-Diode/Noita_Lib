@@ -7,7 +7,7 @@ const getCommentText = data => `/*
  * form "data/materials.xml"
  * ${data}
  */
-//prettier-ignore`;
+// oxfmt-ignore`;
 
 const blank = Symbol("");
 /**
@@ -241,7 +241,7 @@ class Material {
         const solidBreakToType = this.solidBreakToType ? this.solidBreakToType : blank;
         // const tags = this.tags.length ? this.tags : blank;
         const parent = this.parent ? id_index_map.get(this.parent) : blank;
-        //prettier-ignore
+        // oxfmt-ignore
         const bitsNumber = Number(new Bits([ //======== Bits Array
             this.inheritReactions, //=======[0] 继承反应
             this.burnable, //===============[1] 可燃性
@@ -358,7 +358,7 @@ addEventListener("DOMContentLoaded", async () => {
         const materials_str = materialDatas.map(e => e.toString(true, id_index_map)).join(",\n    ");
         const comment = getCommentText(`共${materialDatas.length}条材料数据`);
         const fileContent = `${comment}\n((\n    ${Material.abbrList.toString()}\n)=>[\n[\n    ${materials_str}\n],\n\n"${Material.sortedTags.map(e => e.slice(1, -1)).join(" ")}"\n])()`;
-        
+
         // const fileContent = `${comment}\n[\n[\n    ${materials_str}\n],\n\n"${Material.sortedTags.map(e => e.slice(1, -1)).join(" ")}"\n]`;
         // download(fileContent, "material.data.js");
         fetch("?save-file=" + "Material/material.data.js", {

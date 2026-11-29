@@ -12,7 +12,7 @@ const Perk = (() => {
     }) {
         /** @type {typeof PerkData.query} */
         static query = PerkData.query.bind(PerkData);
-        //prettier-ignore
+        // oxfmt-ignore
         static get datas() { return [...PerkData.data.all]; }
         instanceData = { amount: 1 };
 
@@ -47,12 +47,12 @@ const Perk = (() => {
 
         async #loadPanelContent() {
             const pd = this.perkData;
-            //prettier-ignore
+            // oxfmt-ignore
             const loader = await new Base.PanelAttrLoader().load({
                 maxStack: { value: pd.maxStack }, //堆叠极限
                 maxInPool: { value: pd.maxInPool, hidden: pd.maxInPool === 0 } //天赋池最大数量
             });
-            this.loadPanelContent([h.template(pd.icon, createPanelH1(pd.id, pd.name,"天赋"), h.p(pd.desc), loader.container)]);
+            this.loadPanelContent([h.template(pd.icon, createPanelH1(pd.id, pd.name, "天赋"), h.p(pd.desc), loader.container)]);
         }
 
         static [$css] = {
@@ -64,7 +64,7 @@ const Perk = (() => {
             this.perkData = PerkData.query(this.perkId);
             const perkCount = this.perkCount;
             if (perkCount) this.instanceData.count = +perkCount;
-            //prettier-ignore
+            // oxfmt-ignore
             switch (this.displayMode) {
                 case "panel": this.#loadPanelContent(); break;
                 case "icon": this.#loadIconContent(); break;
@@ -73,7 +73,7 @@ const Perk = (() => {
             this.ariaLabel = `Noita 天赋 {${this.perkData.name}}`;
         }
 
-        //prettier-ignore
+        // oxfmt-ignore
         get [Symbol.toStringTag]() { return `HTMLNoitaPerkElement #${this.perkData.id}`; }
     };
 })();

@@ -90,7 +90,7 @@ i.warn-icon {
     --lg3: linear-gradient(#c99a31 0 0);
     --lg4: linear-gradient(#000 0 0);
     --lg5: linear-gradient(#302202, #302202 50%, #6e4e03 50%, #6e4e03);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         var(--lg2) top 4px center/1px 1px no-repeat,
         var(--lg4) bottom 4px center/1px 2px no-repeat,
@@ -126,7 +126,7 @@ i.info-icon {
     --lg2: linear-gradient(#ffffff5f 0 0);
     --lg3: linear-gradient(#396aef 0 0);
     --lg4: linear-gradient(#648af3 0 0);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         var(--lg1) top 3px center/ 1px 1px no-repeat,
         var(--lg1) top 5px center/ 1px 3px no-repeat,

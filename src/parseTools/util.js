@@ -392,7 +392,7 @@ const PNG = {
                  * @typedef {*} $COMMENT
                  */
 
-                //prettier-ignore
+                // oxfmt-ignore
                 if (
                     data[0] !== 137 || data[1] !== 80 || data[2] !== 78 || data[3] !== 71 ||
                     data[4] !== 13 || data[5] !== 10 || data[6] !== 26 || data[7] !== 10

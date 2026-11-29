@@ -88,7 +88,7 @@ li {
     --c6: #0000;
     /* 中心光晕底色 */
     --b: radial-gradient(var(--c5), var(--c6)) center/calc(100% - 8px) calc(100% - 8px) no-repeat;
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     --common\#border:
         /* 正常情况下的法术边框 */
         /* 实边 */
@@ -154,7 +154,7 @@ li > img::selection {
     --focus\#h2: calc(100% - 8px) 2px var(--base);
     /* 实边框线(水平方向) 宽高参数 */
     --focus\#v2: 2px calc(100% - 8px) var(--base);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     --focus\#border:
         /* 聚焦情况下的法术边框 */
         /* 高亮点 */

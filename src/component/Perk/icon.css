@@ -66,7 +66,7 @@ data {
     --dH: 1px 3px var(--base);
     /* 内侧装饰线(垂直方向) 宽高参数 */
     --dV: 3px 1px var(--base);
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     --background-default:
         /* 背景框 */
         /* 外层框线 */
@@ -105,7 +105,7 @@ data {
 }
 
 :host(:focus-visible) > .background:is(.common, .disposable, .essence) {
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     --focus\#border:
         /* 聚焦边框 */
         var(--focus\#bg1) top center / 10px 1px var(--base),

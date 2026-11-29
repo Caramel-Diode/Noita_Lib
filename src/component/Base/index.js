@@ -78,12 +78,9 @@ const Base = (() => {
                     if (event.key === "Enter") {
                         soundEffect.click();
                         main(event.currentTarget); // 切换到该选项卡
-                    } else if (event.key === "Escape")
-                        event.target.blur(); // 退出焦点
-                    else if (event.key === "ArrowLeft")
-                        navigate(event.currentTarget, -1); // 左
-                    else if (event.key === "ArrowRight")
-                        navigate(event.currentTarget, 1); // 右
+                    } else if (event.key === "Escape") event.target.blur(); // 退出焦点
+                    else if (event.key === "ArrowLeft") navigate(event.currentTarget, -1); // 左
+                    else if (event.key === "ArrowRight") navigate(event.currentTarget, 1); // 右
                     else if (event.key === "ArrowDown") {
                         // 下
                         /** @type {ShadowRoot} */
@@ -112,7 +109,7 @@ const Base = (() => {
                 } else li.setAttribute("aria-selected", li === target);
             }
 
-            //prettier-ignore
+            // oxfmt-ignore
             for (const element of target.relatedSectionElements) 
                 element.hidden = element.dataset.relatedId !== target.dataset.relatedId || forceToHidden;
         };
@@ -293,7 +290,7 @@ const Base = (() => {
                 if (hidden) continue;
                 /** @type {HTMLTableRowElement} */
                 let target = null;
-                //prettier-ignore
+                // oxfmt-ignore
                 $:switch (prop) {
                     case "effectInterval": //==== 作用间隔
                     case "damageInterval": //==== 伤害间隔
@@ -504,7 +501,7 @@ const Base = (() => {
          */
         speed(value) {
             const tr = this.#tr("speed");
-            /* prettier-ignore */
+            // oxfmt-ignore
             tr.append(this.#createUnitDataTd(
                 value.toString("px/s"),
                 value.withChange(GameTime.toS).withChange(roundTo).toString("px/f"))
@@ -809,7 +806,7 @@ const Base = (() => {
                 else if (from === "*") fromtd.append(h.span("任何"));
                 else fromtd.append(h.img({ is: "noita--material", title: from, dataset: { id: from }, class: "material-icon" }), Material.queryById(from).name);
                 table.append(
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     h.tr(
                         fromtd,
                         h.td("⇒"),
@@ -1009,7 +1006,7 @@ const Base = (() => {
         static PanelAttrLoader = PanelAttrLoader;
 
         /** 从css中获取不需要显示的面板属性 */
-        //prettier-ignore
+        // oxfmt-ignore
         get ignoredPanelAttrs() {
             return getComputedStyle(this).getPropertyValue("--ignore-panel-attr").split(" ");
         }
@@ -1066,7 +1063,7 @@ const Base = (() => {
             for (const element of templates) element.dataset.scope ??= true; //从LightDOM获取的内容需要隔离样式
             if (templates.length) return this.loadPanelContent(templates);
             if (this.#shadowRoot.childNodes.length) return;
-            /* prettier-ignore */
+            // oxfmt-ignore
             this.#shadowRoot.append(
                 h.div({class:"background","aria-hidden": "true" }),
                 h.section(
@@ -1194,7 +1191,7 @@ const Base = (() => {
             return null;
         }
 
-        //prettier-ignore
+        // oxfmt-ignore
         get [Symbol.toStringTag]() { return "HTMLNoitaPanelElement" }
     };
 })();
@@ -1322,7 +1319,7 @@ const createPanelH1 = (() => {
         };
     })();
     return (id, name, ariaLabel = "") => {
-        /* prettier-ignore */
+        // oxfmt-ignore
         const h1 = h.h1(
             { Event: panelTitleSwitch.event, dataset: { useShiftConvert: true } }, 
             h.span({"aria-label":ariaLabel+"ID",hidden:true},id),

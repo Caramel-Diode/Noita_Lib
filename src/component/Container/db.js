@@ -34,7 +34,7 @@ class ContainerData {
         return this.data.get(id) ?? this.data.get("common");
     }
     static init() {
-        //prettier-ignore
+        // oxfmt-ignore
         [
             [
                 "common", "瓶子", "用来盛装液体的魔法玻璃瓶<br/>光标置于物品上时，按$0饮用",

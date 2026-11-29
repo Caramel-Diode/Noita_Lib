@@ -553,7 +553,7 @@ class SpriteSpliter {
         this.cache = promise;
         const cacheResult = Object.create(null);
         const requset = indexedDB.open("noitaLib", 1);
-        //prettier-ignore
+        // oxfmt-ignore
         requset.addEventListener("success",() => {
             const db = requset.result;
             if (!db.objectStoreNames.contains("Blob")) {
@@ -966,8 +966,7 @@ const hoverMsg = (() => {
                 const overflowRight = right + width - innerWidth;
                 const overflowLeft = -(left - width);
 
-                if (overflowRight <= 0)
-                    style.left = right + "px"; // 显示到右侧(最高优先级)
+                if (overflowRight <= 0) style.left = right + "px"; // 显示到右侧(最高优先级)
                 else if (overflowLeft < overflowRight) {
                     // 显示到左侧
                     const compensation = overflowLeft > 0 ? overflowLeft : 0; // 溢出补偿
@@ -982,8 +981,7 @@ const hoverMsg = (() => {
                 const overflowBottom = bottom + height - innerHeight;
                 const overflowTop = -(top - height);
 
-                if (overflowBottom <= 0)
-                    style.top = bottom + "px"; // 显示到下侧(最高优先级)
+                if (overflowBottom <= 0) style.top = bottom + "px"; // 显示到下侧(最高优先级)
                 else if (overflowTop < overflowBottom) {
                     // 显示到上侧
                     const compensation = overflowTop > 0 ? overflowTop : 0; // 溢出补偿

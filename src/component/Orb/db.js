@@ -20,7 +20,7 @@ class OrbData {
 
     static init() {
         const _ = "真理魔球";
-        //prettier-ignore
+        // oxfmt-ignore
         const datas = [...[
             "common","空",,
             "red",   "空",,

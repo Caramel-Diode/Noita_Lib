@@ -276,12 +276,12 @@ const Entity = (() => {
             if (entityData.blackHoleComponent) {
                 for (const comp of entityData.blackHoleComponent) {
                     const loader = createLoader(comp);
-                    //prettier-ignore
+                    // oxfmt-ignore
                     loader.load({
                         physicsHitDamage: { value: comp.damage, hidden: !comp.damage},
                         effectRadius: { value: comp.radius },
                         damageProbability: { value: comp.damageprobability },
-                    })
+                    });
                 }
             }
 
@@ -393,7 +393,7 @@ const Entity = (() => {
                 for (const comp of entityData.areaDamageComponent) {
                     const loader = createLoader(comp);
                     const { damage } = comp;
-                    //prettier-ignore
+                    // oxfmt-ignore
                     loader.load({
                         projectileDamage: { value: damage.projectile, hidden: !damage.projectile },
                         meleeDamage: { value: damage.melee, hidden: !damage.melee },
@@ -547,7 +547,7 @@ const Entity = (() => {
             const { entityPath } = this;
             if (entityPath) this.entityData = EntityData.query(entityPath);
             else this.entityData ??= EntityData.$NULL;
-            //prettier-ignore
+            // oxfmt-ignore
             switch (this.displayMode) {
                 case "panel": this.#loadPanelContent(); break;
                 case "icon":
@@ -558,7 +558,7 @@ const Entity = (() => {
             this.ariaLabel = "Noita 实体";
         }
 
-        //prettier-ignore
+        // oxfmt-ignore
         get [Symbol.toStringTag]() { return `HTMLNoitaEntityElement #${this.entityData.id}`; }
     };
 })();

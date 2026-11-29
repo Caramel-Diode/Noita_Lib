@@ -4,7 +4,7 @@
  * form "data/scripts/perks/perk_list.lua"
  * 共111条天赋数据
  */
-//prettier-ignore
+// oxfmt-ignore
 [
     "CRITICAL_HIT","暴击率 +","提高你所有法术的暴击率",1,128,2,"CRITICAL_HIT_BOOST",1,"perk_critical_hit","perkdesc_critical_hit",
     "BREATH_UNDERWATER","屏息静气","你不再需要呼吸，并且可在液体中轻松移动",1,128,2,"BREATH_UNDERWATER",1,"perk_breath_underwater","perkdesc_breath_underwater",
@@ -117,4 +117,4 @@
     "ESSENCE_FIRE","火之精粹","你的全身都在震荡！",3,128,0,"",0,"item_essence_fire","itemdesc_essence_fire",
     "ESSENCE_LASER","土之精粹","你的存在散发出破坏之光！",3,128,0,"",0,"item_essence_laser","itemdesc_essence_laser",
     "ESSENCE_WATER","水之精粹","大地在你周围流动！",3,128,0,"",0,"item_essence_water","itemdesc_essence_water"
-]
+];

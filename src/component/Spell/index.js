@@ -185,7 +185,7 @@ const Spell = (() => {
 
         #iconClickFn() {
             const closeButton = h.button({ title: "鼠标右键也可关闭" }, "关闭");
-            /* prettier-ignore */
+            /* oxfmt-ignore */
             const dialog = h.dialog(
                 { oncontextmenu: closePanelFn },
                 new Spell(this.spellDatas, { display: "panel", instanceData: this.instanceData }),
@@ -224,7 +224,7 @@ const Spell = (() => {
             if (!length) return;
             // 检查解析是否出错
             if (this.spellDatas[SpellData.errorSymbol])
-                /* prettier-ignore */
+                // oxfmt-ignore
                 return this.shadowRoot.append(
                     h.div(
                         {style: {display:"grid",placeItems:"center"} },
@@ -263,7 +263,7 @@ const Spell = (() => {
                 }
                 const [spellData] = this.spellDatas;
                 if (spellData.id[0] === "$") break hoverPanel;
-                //prettier-ignore
+                // oxfmt-ignore
                 hoverMsg.attach(
                     this, 
                     this.instanceData.remain === Infinity ?
@@ -324,7 +324,7 @@ const Spell = (() => {
             // 检查解析是否出错
             if (this.spellDatas[SpellData.errorSymbol]) {
                 const template = h.template({ title: "解析出错" });
-                /* prettier-ignore */
+                // oxfmt-ignore
                 template.content.append(
                     h.h1(
                     h.i({ class: "warn-icon", style: { display: "inline-block", verticalAlign: "bottom", zoom: 3 } },"解析出错"),
@@ -359,11 +359,11 @@ const Spell = (() => {
                     const data = sd.offeredProjectile[i];
                     const { amountMax, amountMin, type, projectile } = data;
                     // 获取实体的数据
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     /** @type {HTMLElement} */
                     const sectionOfferedProjectile = relatedSectionElements[i] = Entity.getDataSection(projectile, {extraData:data,ignore,timeUnit:this.displayTimeUnit,foldComponents} );
                     sectionOfferedProjectile.ariaLabel = "实体信息(ProjectileEntity)";
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     /** @type {HTMLLIElement} */
                     const li = lis[i] = h.li(
                         {class:`relation=${type}`},
@@ -398,11 +398,11 @@ const Spell = (() => {
                         const lis = [];
                         for (let i = 0, relatedSectionElements = []; i < entitise.length; i++) {
                             const data = entitise[i];
-                            /* prettier-ignore */
+                            // oxfmt-ignore
                             /** @type {HTMLElement} */
                             const sectionEntity = relatedSectionElements[i] = Entity.getDataSection(data, {ignore,timeUnit:this.displayTimeUnit,foldComponents} );
                             sectionEntity.ariaLabel = "实体信息(ExtraEntity)";
-                            /* prettier-ignore */
+                            // oxfmt-ignore
                             const li = lis[i] = h.li(data.name);
                             li.relatedSectionElements = relatedSectionElements;
                             li.dataset.relatedId = sectionEntity.dataset.relatedId = i;
@@ -417,11 +417,11 @@ const Spell = (() => {
                         const lis = [];
                         for (let i = 0, relatedSectionElements = []; i < entitise.length; i++) {
                             const data = entitise[i];
-                            /* prettier-ignore */
+                            // oxfmt-ignore
                             /** @type {HTMLElement} */
                             const sectionEntity = relatedSectionElements[i] = Entity.getDataSection(data, {ignore,timeUnit:this.displayTimeUnit,foldComponents} );
                             sectionEntity.ariaLabel = "实体信息(GameEffectEntity)";
-                            /* prettier-ignore */
+                            // oxfmt-ignore
                             const li = lis[i] = h.li(data.name);
                             li.relatedSectionElements = relatedSectionElements;
                             li.dataset.relatedId = sectionEntity.dataset.relatedId = i;
@@ -437,7 +437,7 @@ const Spell = (() => {
 
                 //#region 基本信息
                 const holdable = SpellData.tagSets.holdable.has(sd);
-                //prettier-ignore
+                // oxfmt-ignore
                 const baseLoader = await new Base.PanelAttrLoader(ignore).load({
                     spellType: { value: typeInfoMap[sd.type][0] },
                     manaDrain: { value: sd.mana },
@@ -484,7 +484,7 @@ const Spell = (() => {
                         const weight = spawn[`prob_${lv}`];
                         tr_lv.append(h.th({ class: "lv", "aria-label": `法术等级 ${lv}` }, await getPixelFontsImg(lv.toUpperCase())));
 
-                        /* prettier-ignore */
+                        // oxfmt-ignore
                         tr_prob.append(h.td(
                             { class: "value" },
                             h.data({value: prop,"aria-label":"生成概率"},prop),
@@ -525,7 +525,7 @@ const Spell = (() => {
             const spellRemain = this.spellRemain;
             if (spellRemain) this.instanceData.remain = +spellRemain;
 
-            //prettier-ignore
+            // oxfmt-ignore
             switch (this.displayMode) {
                 case "panel": this.#loadPanelContent(); break;
                 case "icon": this.#loadIconContent(); break;

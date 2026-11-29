@@ -7,7 +7,7 @@ const getCommentText = data => `/*
  * form "data/scripts/gun/gun_actions.lua"
  * ${data}
  */
-//prettier-ignore`;
+// oxfmt-ignore`;
 
 const zh_cn = langData.getZH_CN;
 const blank = Symbol("");
@@ -29,7 +29,7 @@ const extraEntities = new Set();
 const gameEffectEntities = new Set();
 
 class Spell {
-    //prettier-ignore
+    // oxfmt-ignore
     static modifierPropAbbrMap = {
 //      修正属性                    简写
         fire_rate_wait           :"frw",
@@ -70,7 +70,7 @@ class Spell {
         current_reload_time      :"rlt",
         
         recoil_knockback         :"rkb",
-    }
+    };
     static typeEmojis = ["⚫", "🔴", "🟠", "🔵", "⚪", "🟢", "🟡", "🟣", "🟤"];
     id;
     name;
@@ -105,7 +105,7 @@ class Spell {
             this.nameKey = data.name;
             this.name = data.name;
         }
-        
+
         if (data.desc.startsWith("$")) {
             this.descKey = data.desc.slice(1);
             this.desc = zh_cn(this.descKey) ?? this.descKey;

@@ -4,7 +4,7 @@
  * form "data/scripts/status_effects/status_list.lua"
  * 共49条状态数据
  */
-//prettier-ignore
+// oxfmt-ignore
 [
     "WET","沾水","潮湿的衣服可保护你免受火焰伤害","data/entities/misc/effect_wet.xml",0,4,,
     "OILED","油污","滑溜溜，还能烧","data/entities/misc/effect_oiled.xml",1,4,,
@@ -55,4 +55,4 @@
     "PROTECTION_POLYMORPH","变形免疫","你不再受到任何变形魔药与魔法影响","data/entities/misc/effect_protection_polymorph.xml",33,0,,
     "WEAKNESS","虚弱","奇怪的液体沾在你的法袍上，你感觉自己变虚弱了","data/entities/misc/effect_weakness.xml",34,0,,
     "MAMMI_EATER","吃恶心曼米的老饕","你获得了一个永久的响亮绰号。","",35,0,
-]
+];

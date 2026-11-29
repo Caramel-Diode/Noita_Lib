@@ -4,7 +4,7 @@
  * form "data/scripts/gun/procedural/wands.lua"
  * 共1001条魔杖模板数据
  */
-//prettier-ignore
+// oxfmt-ignore
 [
     21,5,1,4,1,0,1,
     20,6,0,3,1,1,0,
@@ -1007,4 +1007,4 @@
     17,5,2,4,2,1,2,
     16,4,1,4,1,0,1,
     10,0,0,0,0,0,0
-]
+];

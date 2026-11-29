@@ -38,7 +38,7 @@ const Orb = (() => {
             this.ariaLabel = `Noita 魔球 {${this.orbData.name}}`;
         }
 
-        //prettier-ignore
+        // oxfmt-ignore
         get [Symbol.toStringTag]() { return `HTMLNoitaMessageElement #${this.orbId}` }
     };
 })();

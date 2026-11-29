@@ -45,14 +45,14 @@ const Material = (() => {
             if (inherit) this.materialInherit = inherit;
         }
 
-        //prettier-ignore
+        // oxfmt-ignore
         static get datas() { return [...MaterialData.data.all]; }
 
         static get materialTags() {
             return MaterialData.tags;
         }
 
-        //prettier-ignore
+        // oxfmt-ignore
         static get reactionDatas() { return [...MaterialData.ReactionData.data]; }
 
         #loadIconContent() {
@@ -133,7 +133,7 @@ const Material = (() => {
             this.ariaLabel = `Noita 材料 {${this.materialDatas.map(e => e.name).join("、")}}`;
         }
 
-        //prettier-ignore
+        // oxfmt-ignore
         get [Symbol.toStringTag]() { return `HTMLNoitaMaterialElement < ${this.materialDatas.map(e => e.id)} >`; }
     };
 })();

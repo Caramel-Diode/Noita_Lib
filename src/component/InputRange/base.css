@@ -23,7 +23,7 @@
     --bg4: linear-gradient(var(--c4) 0 0);
     --bg5: linear-gradient(var(--c5) 0 0);
 
-    /* prettier-ignore */
+    /* oxfmt-ignore */
     background:
         /* 中心图案 */
         /* 高亮点(右上) */ var(--bg4) calc(50% + 5px) calc(50% - 5px)/3px 3px no-repeat,
@@ -40,7 +40,7 @@
 }
 
 /* 滑块轨道是要高于滑块的 */
-.thumb:has(~input:focus-visible),
+.thumb:has(~ input:focus-visible),
 .thumb.hover {
     --c4: #b5b5b5;
     --c5: #b5b5b5;
@@ -53,12 +53,9 @@
     --bg: linear-gradient(#b5b5b5 0 0);
     background:
         var(--bg) right top/3px 3px no-repeat,
-        /* 高亮点(右下) */
-        var(--bg) right bottom/3px 3px no-repeat,
-        /* 高亮点(左下) */
-        var(--bg) left bottom/3px 3px no-repeat,
+        /* 高亮点(右下) */ var(--bg) right bottom/3px 3px no-repeat,
+        /* 高亮点(左下) */ var(--bg) left bottom/3px 3px no-repeat,
         #9b9b9a;
-    ;
     clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 3px, 3px 3px, 3px calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 3px, 0 3px);
 }
 

@@ -4,7 +4,7 @@
  * form "data/materials.xml"
  * 共468条材料数据
  */
-//prettier-ignore
+// oxfmt-ignore
 ((
     $0="1b",$1="bevz",$2="b3jrb4",$3="tr",$4="19",$5="9zy9s",$6="1z15gpb",$7="5m9s",$8="f3",$9="g",$a="13ydjk",$b="3ief10kv",$c="en",$d="fs8z9c2",$e="v",$f="h",$g="jz9xf",$h="2tj6",$i="t",$j="4fti5b",$k="czk",$l="s27ux4oz",$m="348vbxcef",$n="1r",$o="1lr",$p="70jykn41",$q="1dvxx0tx6o",$r="68hqqcjwi",$s="bfof",$t="mi0z",$u="fs8z9j7",$v="2tqb",$w="s",$x="0",$y="1ekv",$z="cgzh6v400",$10="70jykn40",$11="m672k7bgw0",$12="e141u476",$13="mh8v",$14="3y28ebn",$15="vkhsx73",$16="jz6rn",$17="102j7r4",$18="zimupv",$19="zik10d",$1a="3gpusz1ats",$1b="7w6y49z",$1c="1r4zm75u",$1d="1r4zm402",$1e="1s",$1f="13f0kjhgdvb4",$1g="d34",$1h="jpia9pw8hts",$1i="1k4fsc2wy",$1j="mi19",$1k="18yz3",$1l="jzabn",$1m="jz75v",$1n="b33j9ynrb7",$1o="13ydjo",$1p="4xdkkfek4yn",$1q="1p",$1r="1ekx",$1s="oyzgi"
 )=>[
@@ -480,4 +480,4 @@
 ],
 
 "regenerative_gas mimic_liquid magic evaporable_by_fire grows_fungus meltable_by_fire snow NO_FUNGAL_SHIFT acid fire_lava lava hax ice meltable_to_slime meltable_to_acid meltable_to_cold meltable_to_radioactive meltable_to_poison fire_strong regenerative evaporable_custom meltable_plastic meltable_to_blood evaporable magic_polymorph meltable rust_box2d indestructible magic_faster matter_eater_ignore_list burnable_fast evaporable_fast grows_grass radioactive meltable_to_lava_fast blood vapour rust freezable sand_metal requires_air frozen slime molten_metal fungus cold fire meltable_metal_generic hot sunbaby_ignore_list sand_other magic_liquid soluble meltable_to_water sand_ground molten meat gas plant gold rust_oxide water food chaotic_transmutation meltable_metal meltable_to_lava burnable impure liquid_common liquid static box2d earth solid corrodible alchemy"
-])()
+])();

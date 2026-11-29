@@ -62,7 +62,7 @@ class HTMLNoitaInputRangeElement extends $extends(HTMLElement, {
         return +this.value;
     }
 
-    //prettier-ignore
+    // oxfmt-ignore
     get [Symbol.toStringTag]() { return "HTMLNoitaInputRangeElement" }
 }
 h["noita-input-range"] = freeze(HTMLNoitaInputRangeElement);

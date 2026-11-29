@@ -1,4 +1,4 @@
-//prettier-ignore
+// oxfmt-ignore
 [
     // 1
     {
@@ -601,4 +601,4 @@
         return: "返回",
         rollBack: "回滚"
     }
-]
+];

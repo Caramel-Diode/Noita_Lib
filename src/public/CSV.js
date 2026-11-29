@@ -187,7 +187,7 @@ class CSV {
                 for (let column = 0; column < rowLen; column++) resultCache.push(`<th>${this.get(0, column) ?? ""}</th>`);
                 resultCache.push(`</tr></thead><tbody>`);
                 for (let row = 1; row < columnLen; row++) {
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     const data = (this.get(row, 0) ?? "")
                         .replaceAll("&", "&amp;")
                         .replaceAll("<", "&lt;")

@@ -7,7 +7,7 @@ const getCommentText = data => `/*
  * form "data/scripts/gun/procedural/wands.lua"
  * ${data}
  */
-//prettier-ignore`;
+// oxfmt-ignore`;
 
 class Wand {
     /** @param {WandTemplate} data */

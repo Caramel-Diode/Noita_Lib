@@ -2,9 +2,11 @@
 /.vscode/settings.json
 /temp
 /tool
+/node_modules
 .prettierrc
 dsektop.ini
 .emmyrc.json
+.oxfmtrc.json
 log/build.log
 src/component/Spell/tool/gun_actions
 src/component/Spell/tool/gun_actions.lua

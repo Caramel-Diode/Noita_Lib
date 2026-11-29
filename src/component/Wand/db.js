@@ -154,11 +154,11 @@ Icon.define("-wand");
 /** 法杖数据 */
 class WandData {
     static errorSymbol = Symbol("error");
-    //prettier-ignore
+    // oxfmt-ignore
     static { delete this.prototype.constructor; } // 禁止从实例访问构造器
     /** 法杖匹配数据 */
     static MatchData = class MatchData {
-        //prettier-ignore
+        // oxfmt-ignore
         static { delete this.prototype.constructor; } // 禁止从实例访问构造器
         /** @type {Array<WandData.MatchData>} */ static #dataList = [];
 
@@ -208,7 +208,7 @@ class WandData {
              * @returns {}
              */
             return data => {
-                /* prettier-ignore */
+                // oxfmt-ignore
                 let /** @type {WandData.MatchData} */ result, bestScore = 1000;
                 /**
                  * ### 参考实现: [gun_procedural.lua](data/scripts/gun/procedural/gun_procedural.lua)`:L584-L589`
@@ -233,7 +233,7 @@ class WandData {
                 const macthDatas = this.#dataList;
                 for (let i = 0; i < macthDatas.length; i++) {
                     const data = macthDatas[i];
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     /**
                      * ### 参考实现: [gun_procedural.lua](data/scripts/gun/procedural/gun_procedural.lua)`:L561-L568`
                      * ```lua
@@ -264,7 +264,7 @@ class WandData {
 
     /** 法杖预设模板 */
     static PresetTemplate = class PresetTemplate {
-        //prettier-ignore
+        // oxfmt-ignore
         static { delete this.prototype.constructor; } // 禁止从实例访问构造器
         static generateDataByLevel = (() => {
             const { random, clamp, floor, round } = _Math;
@@ -332,7 +332,7 @@ class WandData {
                     // return this.select();
                 }
             }
-            /* prettier-ignore */
+            // oxfmt-ignore
             const probs = {
                 capacity: ProbList.create(
                     [1, 3, 10, 6, 2],
@@ -373,7 +373,7 @@ class WandData {
                     [1, 1, 5, 2, 0]
                 )
             };
-            /* prettier-ignore */
+            // oxfmt-ignore
             const probsBetter = {
                 capacity: ProbList.create([1, 5, 13, 8, 2]),
                 reloadTime: ProbList.create([1, 5, 40, 20, 2]),
@@ -385,7 +385,7 @@ class WandData {
 
             const applyAttr = {
                 reloadTime({ cost }) {
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     const r = clamp(
                         probs.reloadTime.select().randomDistribution(),
                         clamp(60 - 5 * cost, 1, 240),
@@ -394,7 +394,7 @@ class WandData {
                     return [floor(r), (60 - r) / 5];
                 },
                 fireRateWait({ cost }) {
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     const r = clamp(
                         probs.fireRateWait.select().randomDistribution(),
                         clamp(16 - cost, -50, 50),
@@ -403,7 +403,7 @@ class WandData {
                     return [floor(r), 16 - r];
                 },
                 spreadDegrees({ cost }) {
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     const r = clamp(
                         probs.spreadDegrees.select().randomDistribution(),
                         clamp( cost / -1.5, -35, 35),
@@ -433,7 +433,7 @@ class WandData {
                 },
                 draw({ cost, capacity }) {
                     let max = 1;
-                    /* prettier-ignore */
+                    // oxfmt-ignore
                     const costList = [
                         5 + capacity * 2,
                         15 + capacity * 3.5,
@@ -598,7 +598,7 @@ class WandData {
                 Object.assign(params, generateSpellExp(params, level));
                 Object.assign(params, custom);
 
-                /* prettier-ignore */
+                // oxfmt-ignore
                 return new WandData([
                     params.name, //            0
                     params.icon,  //           1
@@ -646,8 +646,8 @@ class WandData {
 
     /** 解析法术配方  */
     static parseRecipe = (() => {
-        //prettier-ignore
-        embed(`#expParser.js`)
+        // oxfmt-ignore
+        embed(`#expParser.js`);
         return parse;
     })();
 
@@ -765,7 +765,7 @@ class WandData {
             else dynamicSpells[itemComp("attr")["inventory_slot.x"]] = data;
         }
         dynamicSpells.length -= staticSpells.length;
-        /* prettier-ignore */
+        // oxfmt-ignore
         return new this([
             "魔杖",
             attr1.sprite_file.split(/[/.]/).at(-2),

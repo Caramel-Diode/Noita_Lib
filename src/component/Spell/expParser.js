@@ -1,6 +1,6 @@
 const err = (...args) => new SyntaxError(String.raw(...args));
 const { isBlank, isWordPart } = Lexer;
-/* prettier-ignore */
+// oxfmt-ignore
 const lexer = new Lexer([
     Lexer.preset.BLANK,
     Lexer.preset.SPELL_ID,
@@ -87,7 +87,7 @@ const lexer = new Lexer([
 //         }
 //     }
 //     const compare = (v1, v2, op) => {
-//         //prettier-ignore
+//         // oxfmt-ignore
 //         switch (op) {
 //             case "GE": return v1 >= v2;
 //             case "LE": return v1 <= v2;

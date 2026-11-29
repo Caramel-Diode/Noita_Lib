@@ -4,7 +4,7 @@
  * form "data/materials.xml"
  * 共325条材料反应数据
  */
-//prettier-ignore
+// oxfmt-ignore
 [
     70,"6n 37=37 37",
     80,"6n 1 6n=37 0",
@@ -331,4 +331,4 @@
     10,"4e 0=0 0$misc/just_death_effect",
     80,"8z 58=90 0",
     80,"90 ck=8z 41"
-]
+];

@@ -3,7 +3,7 @@ class PanelAttrInfo {
     /** @type {Number} 图标索引 */ #iconIndex;
 
     static Icon = class Icon extends $icon(7, "面板属性") {
-        static urls = new SpriteSpliter("PanelAttrIcons", embed(`#panelAttrIcon.png`),null,186).results;
+        static urls = new SpriteSpliter("PanelAttrIcons", embed(`#panelAttrIcon.png`), null, 186).results;
         /** @type {PanelAttrInfo?} */ #data;
 
         /** @param {PanelAttrInfo} data  */
@@ -42,7 +42,7 @@ class PanelAttrInfo {
         /** @type {Array<{[key: String]:String}|Number|String>} */
         const rawData = embed(`#panelAttrInfo.data.js`);
         return rawData.reduce((map, value, index) => {
-            /* prettier-ignore */
+            /* oxfmt-ignore */
             if (typeof value === "object")
                 for (const key in value) 
                     map.set(key, new this(index, key, value[key]));

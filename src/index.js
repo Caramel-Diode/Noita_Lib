@@ -10,7 +10,7 @@ embed(`#public/polyfill.js`);
 const noitaLib = (() => {
     /** @type {Console} 代理console实现在非dev模式下不在控制台显示调试信息 */
     let console = ((blank = _ => 0) => new Proxy({}, { get: () => blank }))();
-    
+
     const env = {
         dev: false,
         offscreen: false
@@ -29,7 +29,7 @@ const noitaLib = (() => {
         for (const p of (mode ?? "").split(/\s+/)) env[p.toLowerCase()] = true;
         if (env.dev) console = window.console;
         offscreenCSS.disabled = !env.offscreen;
-        //prettier-ignore
+        // oxfmt-ignore
         console.log(
             `\n%cNoita%c Web 构建工具库\n%cver%c${ver}_bate%c\nmade by ${author}`,
              `color:#0000;line-height:70px;font-size:40px;background-repeat:no-repeat;background-position:center;background-image:url('${logImgBase64}');`,
