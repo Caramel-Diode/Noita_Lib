@@ -452,7 +452,8 @@ class MaterialData {
 
         /** 初始化数据库 */
         static init() {
-            this.data = [...embed(`#reaction.data.js`).values().chunks(2)].map(e => freeze(new this(e)));
+            const raw = embed(`#reaction.data.js`);
+            this.data = [...raw.values().chunks(2)].map(e => freeze(new this(e)));
         }
     };
 
@@ -561,7 +562,7 @@ class MaterialData {
 
     /** 初始化数据库 */
     static init() {
-        const [rawDatas, tags] = [...embed(`#material.data.js`)];
+        const [rawDatas, tags] = embed(`#material.data.js`);
         const datas = [...rawDatas.values().chunks(21)];
         this.#tagMap = tags.split(" ").map(e => `[${e}]`);
         this.$NULL = Object.freeze(new this(["_NULL 空白", , , 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, "000000FF", "", "", , , , , -1, "mat_air"], 0));

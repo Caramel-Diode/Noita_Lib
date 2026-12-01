@@ -191,7 +191,8 @@ class WandData {
         }
 
         static init() {
-            this.#dataList = [...embed(`#template.match.data.js`).values().chunks(7)].map(e => freeze(new this(e)));
+            const raw = embed(`#template.match.data.js`);
+            this.#dataList = [...raw.values().chunks(7)].map(e => freeze(new this(e)));
         }
         /** 通过属性获取部分属性 */
         static getInfo = (() => {
@@ -637,7 +638,8 @@ class WandData {
         }
 
         static init() {
-            embed(`#template.preset.data.js`).forEach(e => {
+            const raw = embed(`#template.preset.data.js`);
+            raw.forEach(e => {
                 const data = freeze(new this(e));
                 this.dataMap.set(data.name, data);
             });

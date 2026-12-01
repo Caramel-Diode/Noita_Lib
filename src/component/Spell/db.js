@@ -635,13 +635,10 @@ class SpellData {
         this.spawn = freeze(new SpellData.SpawningData(data[7], data[8] ?? "", manualUnlock));
     }
 
-    get nameKey() {
-        return "action_" + this.id.toLowerCase();
-    }
-
-    get descKey() {
-        return "actiondesc_" + this.id.toLowerCase();
-    }
+    /* oxfmt-ignore */
+    get nameKey() { return "action_" + this.id.toLowerCase(); }
+    /* oxfmt-ignore */
+    get descKey() { return "actiondesc_" + this.id.toLowerCase(); }
 
     /** @return {Promise<string>} */
     get asyncIconUrl() {
@@ -823,7 +820,9 @@ class SpellData {
             }
         };
 
-        [...embed(`#data.js`).values().chunks(14)].forEach((v, i) => {
+        const raw = embed(`#data.js`);
+        // oxfmt-ignore
+        raw.values().chunks(14).forEach((v, i) => {
             const data = new this(v, i);
             //#region 向数据库中写入
             storage.all.add(data);
@@ -976,11 +975,6 @@ class SpellData {
 
             freeze(data);
         });
-
-        // 允许手持的法术
-        // for (const id of ["BOMB", "DYNAMITE", "GLITTER_BOMB", "BOMB_HOLY", "BOMB_HOLY_GIGA", "PROPANE_TANK"]) {
-        //     storage.holdable.add(this.query(id));
-        // }
 
         // 岩浆之海 和 终极核弹 可以激活太阳石
         for (const id of ["NUKE_GIGA", "SEA_LAVA"]) {

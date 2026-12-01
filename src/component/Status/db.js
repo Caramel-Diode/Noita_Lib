@@ -54,7 +54,9 @@ class StatusData {
     }
 
     static init() {
-        [...embed(`#data.js`).values().chunks(7)].forEach(e => {
+        const raw = embed(`#data.js`);
+        // oxfmt-ignore
+        raw.values().chunks(7).forEach(e => {
             const data = freeze(new this(e));
             const exists = this.data.get(data.id);
             if (exists) exists.push(data);
