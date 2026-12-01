@@ -541,6 +541,10 @@ const Spell = (() => {
                     }
             }
             this.ariaLabel = `Noita 法术 {${this.spellDatas.map(e => e.name).join("、")}}`;
+            {
+                const needLoadNodes = this.shadowRoot.querySelectorAll("img,noita-spell");
+                this.ready = Promise.all([...needLoadNodes].map(e => e.ready));
+            }
         }
 
         get [Symbol.toStringTag]() {

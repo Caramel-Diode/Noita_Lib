@@ -71,6 +71,10 @@ const Perk = (() => {
                 default: throw new TypeError("不支持的显示模式");
             }
             this.ariaLabel = `Noita 天赋 {${this.perkData.name}}`;
+            {
+                const needLoadNodes = this.shadowRoot.querySelectorAll("img");
+                this.ready = Promise.all([...needLoadNodes].map(e => e.ready));
+            }
         }
 
         // oxfmt-ignore

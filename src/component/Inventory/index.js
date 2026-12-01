@@ -16,7 +16,6 @@ class HTMLNoitaInventoryElement extends $extends(HTMLElement, {
     constructor() {
         super();
         this.#shadowRoot.adoptedStyleSheets = HTMLNoitaInventoryElement.#styleSheet;
-        // this.setAttribute("exportparts","")
     }
 
     /**
@@ -90,6 +89,10 @@ class HTMLNoitaInventoryElement extends $extends(HTMLElement, {
         }
         this.role = "group";
         this.ariaLabel = "Noita 物品槽位";
+        {
+            const needLoadNodes = this.#shadowRoot.querySelectorAll("noita-spell,noita-wand");
+            this.ready = Promise.all([...needLoadNodes].map(e => e.ready));
+        }
     }
 
     async connectedCallback() {
