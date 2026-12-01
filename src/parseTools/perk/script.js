@@ -19,7 +19,11 @@ class Perk {
         /** @type {Number} 天赋类型 */
         this.type = data.type;
         this.nameKey = data.name.slice(1);
-        this.name = zh_cn(this.nameKey) ?? this.nameKey;
+        // 移除空格
+        this.name = zh_cn(this.nameKey).replaceAll(" ", "") ?? this.nameKey;
+        if (this.name.endsWith("（一次性）")) {
+            this.name = this.name.slice(0, -5);
+        }
         this.descKey = data.desc.slice(1);
         this.desc = zh_cn(this.descKey) ?? this.descKey;
         this.maxStack = data.stackable_maximum;
@@ -29,16 +33,17 @@ class Perk {
     }
     toString(spread = false) {
         const str = JSON5.stringify([
-            this.id, //==================[0] id
-            this.name, //================[1] 名称
-            this.desc, //================[2] 描述
-            this.type, //================[3] 类型
-            this.maxStack, //============[4] 堆叠极限
-            this.maxInPool, //===========[5] 天赋池最大数量
-            this.gameEffect, //==========[6] GameEffect
-            this.usableByEnemies, //=====[7] 敌人能否使用
-            this.nameKey, //=============[8] 名称翻译键
-            this.descKey //==============[9] 描述翻译键
+            `${this.id} ${this.name}`, //=[0] id 名称
+            // this.id, //==================[0] id
+            // this.name, //================[1] 名称
+            this.desc, //================[1] 描述
+            this.type, //================[2] 类型
+            this.maxStack, //============[3] 堆叠极限
+            this.maxInPool, //===========[4] 天赋池最大数量
+            this.gameEffect, //==========[5] GameEffect
+            this.usableByEnemies //======[6] 敌人能否使用
+            // this.nameKey, //=============[8] 名称翻译键
+            // this.descKey //==============[9] 描述翻译键
         ]);
         if (spread) return str.slice(1, -1);
         return str;
@@ -51,7 +56,6 @@ addEventListener("DOMContentLoaded", async () => {
     button.textContent = "Loading";
     const _getImgDataWithoutBg = await getImgDataWithoutBg;
     const essencesCSV = CSV.parse(await (await fetch("essences.csv")).text());
-    // console.log(essencesCSV);
     // 从1开始是为了跳过"id"
     for (let i = 1; i < essencesCSV.columnHeads.length; i++) {
         const id = essencesCSV.columnHeads[i];
@@ -104,7 +108,8 @@ addEventListener("DOMContentLoaded", async () => {
         const data = perkDatas.map(e => new Perk(e).toString(true));
         // console.log(data);
         const fileContent = `${getCommentText(`共${perkDatas.length}条天赋数据`)}\n[\n    ${data.join(",\n    ")}\n]`;
-        download(fileContent, "perk.data.js");
+        // download(fileContent, "perk.data.js");
+        saveData("Perk/data.js", fileContent);
     });
     button.textContent = buttonText;
 
