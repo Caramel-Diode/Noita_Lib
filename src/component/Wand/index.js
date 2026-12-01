@@ -345,7 +345,6 @@ const Wand = (() => {
                 }
                 template.content.append(ul);
             }
-
             this.loadPanelContent([template]);
         }
 
@@ -426,6 +425,20 @@ const Wand = (() => {
                 ]);
         }
 
+        get #allSpellElements() {
+            /** @type {Array<HTMLElement>} */
+            const result = [];
+            for (const inventory of this.shadowRoot.querySelectorAll("noita-inventory")) {
+                result.push(...inventory.shadowRoot.querySelectorAll("noita-spell"));
+            }
+            result.push(...this.shadowRoot.querySelectorAll("noita-spell"));
+            return result;
+        }
+
+        carousel() {
+            for (const e of this.#allSpellElements) e.removeAttribute("data-paused-animation");
+        }
+
         [$content]() {
             this.#initWandData();
 
@@ -438,6 +451,18 @@ const Wand = (() => {
             }
 
             this.ariaLabel = "Noita 魔杖";
+            {
+                const { promise, resolve } = Promise.withResolvers();
+                this.ready = promise;
+
+                DOMContentLoaded.then(() => {
+                    const needLoadNodes = this.shadowRoot.querySelectorAll("img,noita-spell,noita-inventory");
+                    if (this.dataset.autoPlay === "false") {
+                        for (const e of this.#allSpellElements) e.dataset.pausedAnimation = true;
+                    }
+                    Promise.all([...needLoadNodes].map(e => e.ready)).then(resolve);
+                });
+            }
         }
 
         // oxfmt-ignore
