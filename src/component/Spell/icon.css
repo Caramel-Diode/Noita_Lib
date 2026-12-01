@@ -236,3 +236,9 @@ li > img::selection {
     --c1: #111;
     --c2: #151515;
 }
+
+:host([data-paused-animation]) {
+    [part="tape"] {
+        animation-play-state: paused;
+    }
+}
