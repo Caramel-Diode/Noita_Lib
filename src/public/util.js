@@ -684,8 +684,15 @@ const $icon = (() => {
             }
             /** @param {string} url */
             set src(url) {
-                if (url) super.src = url;
-                else this.hidden = true;
+                if (url) {
+                    super.src = url;
+                    const { promise, resolve } = Promise.withResolvers();
+                    this.addEventListener("load", resolve, { once: true });
+                    this.ready = promise;
+                } else {
+                    this.hidden = true;
+                    this.ready = Promise.resolve();
+                }
             }
             /** @param {string} value  */
             set alt(value) {
