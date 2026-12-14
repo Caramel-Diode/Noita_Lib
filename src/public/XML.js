@@ -31,7 +31,7 @@
  * @prop {Array<string>} text 文本节点
  * @prop {Array<string>} comment 注释节点
  * @prop {Array<string>} document 文档节点
- * @prop {{[key: string]: string}} attr 属性
+ * @prop {Record<string,string>} attr 属性
  */
 
 const XML = (() => {
@@ -725,7 +725,7 @@ const XML = (() => {
                 pos.index++;
             }
         }
-        
+
         return tokens;
     };
 
