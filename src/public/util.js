@@ -479,6 +479,23 @@ class SpriteSpliter {
                 });
         });
     };
+
+    static #fetchProxy =
+        "(" +
+        ((raw = fetch) => {
+            globalThis.fetch = (input, init) => {
+                const { promise, resolve } = Promise.withResolvers();
+                // oxfmt-ignore
+                addEventListener("message", async e => {
+                    const { asset } = e.data; // 此处asset为base64URL
+                    resolve(await raw(asset));
+                }, { once: true });
+                postMessage({ asset: input });
+                return promise;
+            };
+        }).toString() +
+        ")();";
+
     static #defaultWorker = (async (base64, width) => {
         const bitmap = await createImageBitmap(await (await fetch(base64)).blob());
         /** @type {ImageEncodeOptions} */
@@ -537,15 +554,6 @@ class SpriteSpliter {
         return await promise;
     }
 
-    // /**
-    //  * 缓存Blob数据 暂时没用
-    //  * @param {string} key
-    //  * @param {Array<Blob>} value Blob数据
-    //  */
-    // static async set(key, value) {
-    //     (await this.#getStore("readwrite")).add(value, key);
-    // }
-
     // Blob缓存获取
     static {
         const { promise, resolve, reject } = Promise.withResolvers();
@@ -602,10 +610,19 @@ class SpriteSpliter {
             if (cache[name]?.length === verifyAmount) return resolve(await Promise.all(cache[name].map(URL.createObjectURL)));
 
             let workerUrl, postData;
+            const blobParts = [];
+            //  判断全局资源是否存在以决定是否代理fetch
+            if (globalThis.globalAsset) {
+                blobParts.push(SpriteSpliter.#fetchProxy);
+            }
             if (typeof a === "function") {
-                workerUrl = URL.createObjectURL(new Blob(["(", a, ")(", SpriteSpliter.#saveDataForWoker.toString(), ")"]));
+                blobParts.push("(", a, ")(", SpriteSpliter.#saveDataForWoker.toString(), ")");
+                workerUrl = URL.createObjectURL(new Blob(blobParts));
                 postData = b;
-            } else workerUrl = URL.createObjectURL(new Blob(["(", SpriteSpliter.#defaultWorker, ")('", a, "',", b, ")"]));
+            } else {
+                blobParts.push("(", SpriteSpliter.#defaultWorker, ")('", a, "',", b, ")");
+                workerUrl = URL.createObjectURL(new Blob(blobParts));
+            }
             const worker = new Worker(workerUrl, { name });
             URL.revokeObjectURL(workerUrl);
             worker.addEventListener("message", async ({ data }) => {
@@ -614,8 +631,9 @@ class SpriteSpliter {
                     const blobs = await SpriteSpliter.get(name);
                     if (blobs.length !== verifyAmount) console.warn(`${name} 资源不一致,确认校验数据是否更新`);
                     resolve(blobs.map(URL.createObjectURL));
+                    worker.terminate();
                 }
-                worker.terminate();
+                if (data.asset) worker.postMessage({ asset: await globalAsset(data.asset).base64 });
             });
             if (postData) worker.postMessage(...postData);
         });
