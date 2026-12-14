@@ -10,7 +10,12 @@ import { generateAnimalsEntitiesPaths } from "./generateAnimalsEntitiesPaths.js"
 generateAnimalsEntitiesPaths(noitaDataPath);
 
 const port = 9191;
-const server = http.createServer(async (req, res) => {
+/**
+ *
+ * @param {import("node:http").IncomingMessage} req
+ * @param {import("node:http").ServerResponse} res
+ */
+const handleGET = (req, res) => {
     if (req.url === "/" || !req.url) {
         res.setHeader("Content-Type", "text/html");
         res.statusCode = 200;
@@ -24,8 +29,7 @@ const server = http.createServer(async (req, res) => {
         const tempLuaPath = url.searchParams.get("path") ?? "";
         res.setHeader("Content-Type", getMimeType(url.pathname));
         let luaPath = "";
-        if (tempLuaPath.startsWith("/"))
-            luaPath = serverConfig.getPath(tempLuaPath); // 服务路径解析
+        if (tempLuaPath.startsWith("/")) luaPath = serverConfig.getPath(tempLuaPath); // 服务路径解析
         else {
             // 相对路径解析
             const from = new URL(req.headers.referer);
@@ -86,23 +90,33 @@ const server = http.createServer(async (req, res) => {
             stream.pipe(res);
         }
     } else {
-        {
-            const url = new URL($path, `http://localhost:${port}`);
-            const pathToSave = url.searchParams.get("save-file");
-            if (pathToSave) {
-                const chunks = [];
-                req.addListener("data", chunk => chunks.push(chunk));
-                req.addListener("end", () => {
-                    saveData(pathToSave, Buffer.concat(chunks));
-                });
-                res.statusCode = 200;
-                return res.end();
-            }
-        }
         res.setHeader("Content-Type", "text/html");
         res.statusCode = 404;
         res.end(fs.readFileSync(serverConfig.getPath("404.html")));
     }
+};
+/**
+ *
+ * @param {import("node:http").IncomingMessage} req
+ * @param {import("node:http").ServerResponse} res
+ */
+const handlePUT = (req, res) => {
+    if (!req.url) return;
+    const chunks = [];
+    req.addListener("data", chunk => chunks.push(chunk));
+    req.addListener("end", () => saveData(req.url, Buffer.concat(chunks)));
+    res.statusCode = 200;
+    return res.end();
+};
+const server = http.createServer(async (req, res) => {
+    if (req.method === "GET") {
+        return handleGET(req, res);
+    } else if (req.method === "POST") {
+        return;
+    } else if (req.method === "PUT") {
+        return handlePUT(req, res);
+    }
+    return;
 });
 
 server.listen(port, () => {
