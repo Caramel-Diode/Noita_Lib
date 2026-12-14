@@ -300,13 +300,7 @@ class Spell {
                     const spells_str = data.join(",\n    ");
                     const comment = getCommentText(`共${data.length}条法术数据`);
                     const fileContent = `${comment}\n((\n    ${abbrList.toString()}\n)=>[\n    ${spells_str}\n])()`;
-                    fetch("?save-file=" + "Spell/data.js", {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "text/javascript"
-                        },
-                        body: fileContent
-                    });
+                    saveData("Spell/data.js", fileContent);
                 }
             },
             "生成法术数据"

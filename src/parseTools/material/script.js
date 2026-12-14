@@ -361,13 +361,7 @@ addEventListener("DOMContentLoaded", async () => {
 
         // const fileContent = `${comment}\n[\n[\n    ${materials_str}\n],\n\n"${Material.sortedTags.map(e => e.slice(1, -1)).join(" ")}"\n]`;
         // download(fileContent, "material.data.js");
-        fetch("?save-file=" + "Material/material.data.js", {
-            method: "POST",
-            headers: {
-                "Content-Type": "text/javascript"
-            },
-            body: fileContent
-        });
+        saveData("Material/material.data.js", fileContent);
     });
 
     document.querySelector("#genReactionData").addEventListener("click", () => {
@@ -388,13 +382,6 @@ addEventListener("DOMContentLoaded", async () => {
             })
             .join(",\n    ");
         const fileContent = `${getCommentText(`共${reactionDatas.length}条材料反应数据`)}\n[\n    ${reaction_str}\n]`;
-        // download(fileContent, "reaction.data.js");
-        fetch("?save-file=" + "Material/reaction.data.js", {
-            method: "POST",
-            headers: {
-                "Content-Type": "text/javascript"
-            },
-            body: fileContent
-        });
+        saveData("Material/reaction.data.js", fileContent);
     });
 });

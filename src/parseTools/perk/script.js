@@ -108,7 +108,6 @@ addEventListener("DOMContentLoaded", async () => {
         const data = perkDatas.map(e => new Perk(e).toString(true));
         // console.log(data);
         const fileContent = `${getCommentText(`共${perkDatas.length}条天赋数据`)}\n[\n    ${data.join(",\n    ")}\n]`;
-        // download(fileContent, "perk.data.js");
         saveData("Perk/data.js", fileContent);
     });
     button.textContent = buttonText;
