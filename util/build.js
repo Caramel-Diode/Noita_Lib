@@ -1,7 +1,13 @@
 import fs from "node:fs";
+import { hash } from "node:crypto";
 import $CSS from "./util.css.js";
 import $JS from "./util.javascript.js";
-import md5 from "./md5.js";
+
+/**
+ * @param {string} path
+ * @returns {string}
+ */
+const md5 = path => hash("md5", fs.readFileSync(path));
 
 const path = {
     src: "./src",
@@ -76,8 +82,8 @@ class File {
     }
 
     /** 获取文件的MD5 */
-    async md5() {
-        return await md5(this.dirpath + "/" + this.name);
+    md5() {
+        return md5(this.dirpath + "/" + this.name);
     }
 
     #loadEmbeddingPoint() {
@@ -139,8 +145,7 @@ class File {
             if (matchState === 7) {
                 tempCache.push(char);
                 if (char !== "`") {
-                    if (char === "#")
-                        embeddingPoint.relativePath = true; //#开头表示相对路径
+                    if (char === "#") embeddingPoint.relativePath = true; //#开头表示相对路径
                     else embeddingPoint.srcChars.push(char);
                 } else matchState++;
             } else {
@@ -215,10 +220,10 @@ class File {
             //// 对于二进制文件判断是否需要使用base64嵌入的模式
             if (embeddingFile.type === "bin") {
                 if (binOutputPath) {
-                    const filename = (await embeddingFile.md5()) + "." + embeddingFile.extensionName;
+                    const filename = embeddingFile.md5() + "." + embeddingFile.extensionName;
                     const _path = binOutputPath + "/" + filename;
                     if (!fs.existsSync(_path)) fs.copyFile(embeddingPoint.src, _path, () => {});
-                    embeddingPoint.data = `"${filename}"`;
+                    embeddingPoint.data = `"/${filename}"`;
                 } else {
                     this.embededBin = true;
                     embededBin = true;
@@ -249,20 +254,18 @@ const index_sf = new File(`${path.src}/index.js`);
 await index_sf.embed();
 fs.writeFileSync(`${path.dist}/noitaLib.sf.js`, index_sf.embedingData ?? index_sf.embedingData_base64);
 
-const index_esm_sf = new File(`${path.src}/index.esm.js`);
-await index_esm_sf.embed();
-fs.writeFileSync(`${path.dist}/noitaLib.esm.sf.js`, index_esm_sf.embedingData ?? index_esm_sf.embedingData_base64);
-
 const index_common = new File(`${path.src}/index.js`);
-await index_common.embed(`${path.dist}`);
+await index_common.embed(`${path.dist}/asset`);
 fs.writeFileSync(`${path.dist}/noitaLib.js`, index_common.embedingData);
 
-const index_esm_common = new File(`${path.src}/index.esm.js`);
-await index_esm_common.embed(`${path.dist}`);
-fs.writeFileSync(`${path.dist}/noitaLib.esm.js`, index_esm_common.embedingData);
-
 // 其它目标
-for (const p of JSON.parse(process.env.OUTPUTS ?? "[]")) {
-    fs.writeFileSync(p, index_sf.embedingData ?? index_sf.embedingData_base64);
+for (const p of JSON.parse(process.env.OUTPUTS_SF ?? "[]")) {
+    fs.copyFileSync(`${path.dist}/noitaLib.sf.js`, p);
+    // fs.writeFileSync(p, index_sf.embedingData ?? index_sf.embedingData_base64);
     console.log("已输出到:", p);
+}
+
+for (const p of JSON.parse(process.env.OUTPUTS ?? "[]")) {
+    fs.copyFileSync(`${path.dist}/noitaLib.js`, p + "noitaLib.js");
+    fs.cpSync(`${path.dist}/asset`, p + "asset", { recursive: true, force: true });
 }
