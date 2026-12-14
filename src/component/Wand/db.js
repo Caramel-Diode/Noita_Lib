@@ -116,14 +116,13 @@ class Icon extends $icon(15, "魔杖") {
 
         for (const [index, alias] of Object.entries(aliasMap)) this.#dataMap.set(alias, this.#dataMap.get(`#${index}`));
 
-        // if (await SpriteSpliter.cache["Noita:WandIcons"]) return resolve((await SpriteSpliter.get("Noita:WandIcons")).map(URL.createObjectURL));
-
         const workerFn = async saveData => {
             /** @type {ImageEncodeOptions} */
             const imageEncodeOptions = { type: "image/webp", quality: 1 };
             const deg = -Math.PI / 2;
             const reader = new FileReaderSync();
             addEventListener("message", async ({ data: buffer }) => {
+                if (!(buffer instanceof ArrayBuffer)) return;
                 const bitmap = await createImageBitmap(await (await fetch(embed(`#icon.png`))).blob());
                 const lengths = new Uint8Array(buffer);
                 const amount = lengths.length;
