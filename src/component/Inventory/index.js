@@ -73,7 +73,7 @@ class HTMLNoitaInventoryElement extends $extends(HTMLElement, {
         this.#rendered = true;
         // oxfmt-ignore
         /** @type {HTMLUListElement|HTMLOListElement} */
-        const list = this.#list ??= h[this.type]();
+        const list = this.#list ??= h[this.inventoryType]();
         this.#shadowRoot.append(list);
         await DOMContentLoaded;
         const { length } = this.children;
