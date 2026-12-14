@@ -22,7 +22,7 @@ export const lua = require(`../luaForNodejs/build/Release/lua`);
 export const noitaDataPath = path.join(os.homedir(), "AppData", "LocalLow", "Nolla_Games_Noita", "data").replaceAll("\\", "/");
 
 // 仅仅支持win32
-export const openURL = url => child_process.exec(`start ${url}`, (error, stdout, stderr) => error ?? console.error(error));
+export const openURL = url => child_process.exec(`start ${url}`, (error, stdout, stderr) => error || console.error(error));
 
 /**
  * 用于导入非模块js文件里的内容
@@ -204,7 +204,7 @@ const pathMap = {
     "/data/generated/material_icons/air.png": "./src/parseTools/material/air.png",
     "/data/generated/material_icons/plastic_grey.png": "./src/parseTools/material/air.png",
     "/data/generated/material_icons/plastic_grey_molten.png": "./src/parseTools/material/air.png",
-    
+
     "/data/": noitaDataPath + "/",
     "/public/": "./src/public/",
     "/call.lua/": "/call.lua/", // 执行Lua 不做映射处理
