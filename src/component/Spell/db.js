@@ -144,7 +144,7 @@ class SpellData {
                 this.drawCount_Timer = temp.drawCount_Timer;
                 this.drawDelay_Timer = temp.drawDelay_Timer;
             }
-            Object.freeze(this);
+            freeze(this);
         }
 
         /** @param {string} exp */
@@ -152,17 +152,18 @@ class SpellData {
             if (!exp) return [];
             const result = [];
             const exps = exp.split(" ");
+
             for (let i = 0; i < exps.length; i++) {
                 const groupExp = exps[i];
                 // 随机投射物组
                 const projectileExps = groupExp.split("|");
+                const randomGroup = projectileExps.length > 1 ? i + 1 : null;
                 for (const projectileExp of projectileExps) {
-                    const data = new this(projectileExp, projectileExps.length > 1 ? i + 1 : null);
-                    // if (projectileExps.length > 1) data.randomGroup = i + 1;
+                    const data = new this(projectileExp, randomGroup);
                     if (data.projectile) result.push(data);
                 }
             }
-            return Object.freeze(result);
+            return freeze(result);
         }
     };
 
